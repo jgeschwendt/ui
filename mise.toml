@@ -5,6 +5,20 @@ bun = "1.4.0"
 # hk runs the pre-push gate (hk.pkl); `hk install --mise` wires it per clone.
 hk = "2.5.0"
 
+# one trace per run: `check` is the root floodgate span, `check:steps` its children, each
+# step a span (.mise/tasks/span); plain when floodgate is not installed
+[tasks.check]
+description = "The pre-push gate: the stele graph, then the suite"
+run = "mise run span -- check -- mise run check:steps"
+
+[tasks."check:steps"]
+description = "The steps of check, each a floodgate span"
+run = [
+  "mise run span -- stele.check -- stele check",
+  "mise run span -- stele.emit -- stele emit --check",
+  { task = "test" },
+]
+
 [tasks.figures]
 description = "Render every Claude Design board under docs/figures/project/ to its PNG (agent-browser, 2×)"
 run = "sh docs/figures/export.sh"
@@ -15,4 +29,7 @@ run = "python3 serve.py"
 
 [tasks.test]
 description = "The suite — the stylesheet contract and both page scripts in happy-dom"
-run = ["bun install --frozen-lockfile", "CI=true bun test"]
+run = [
+  "mise run span -- install -- bun install --frozen-lockfile",
+  "mise run span -- test -- env CI=true bun test",
+]
