@@ -3,17 +3,17 @@
   "landmarks": {
     "tailwind-compatibility": {
       "file": "docs/index.html",
-      "line": 1482,
+      "line": 1483,
       "node": "docs"
     },
     "theming-contract": {
       "file": "docs/index.html",
-      "line": 319,
+      "line": 320,
       "node": "docs"
     },
     "whole-library": {
       "file": "docs/index.html",
-      "line": 125,
+      "line": 126,
       "node": "docs"
     }
   },
@@ -26,11 +26,11 @@
           "enforced_by": "test/contract.test.ts",
           "id": "tailwind-compatibility",
           "kind": "invariant",
-          "resolved": "docs/index.html:1482",
+          "resolved": "docs/index.html:1483",
           "text": "every rule sits in ui.tokens, ui.base or ui.components, declared in that order before any rule",
           "verified": {
             "digest": null,
-            "sha": "49309f93ab89298751903192cd3c1dfec8c0248e"
+            "sha": "920bc75b752e2064c6c812c97beceeaa2f12116c"
           }
         },
         {
@@ -38,11 +38,11 @@
           "enforced_by": "test/contract.test.ts",
           "id": "theming-contract",
           "kind": "invariant",
-          "resolved": "docs/index.html:319",
+          "resolved": "docs/index.html:320",
           "text": ":root declares every token; theme blocks only reassign",
           "verified": {
             "digest": null,
-            "sha": "49309f93ab89298751903192cd3c1dfec8c0248e"
+            "sha": "920bc75b752e2064c6c812c97beceeaa2f12116c"
           }
         },
         {
@@ -50,15 +50,16 @@
           "enforced_by": null,
           "id": "whole-library",
           "kind": "invariant",
-          "resolved": "docs/index.html:125",
+          "resolved": "docs/index.html:126",
           "text": "ui.css is the whole library — no build step, no framework dependency, no network requests",
           "verified": {
             "digest": null,
-            "sha": "49309f93ab89298751903192cd3c1dfec8c0248e"
+            "sha": "920bc75b752e2064c6c812c97beceeaa2f12116c"
           }
         }
       ],
       "commands": {
+        "check": "mise run check",
         "serve": "python3 serve.py",
         "test": "mise run test"
       },

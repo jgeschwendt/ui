@@ -4,6 +4,7 @@
 kind: system
 purpose: ui — a semantic component stylesheet on custom properties, light white-and-green and dark black-and-gold; one file, no build, plus its docs, demo, glyphs and dev server.
 commands:
+  check: mise run check
   serve: python3 serve.py
   test: mise run test
 invariants:
