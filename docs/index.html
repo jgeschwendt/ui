@@ -71,7 +71,7 @@
   <span class="strip-msg">every example on this page is rendered by <code class="code">ui.css</code> itself — the markup pane under each one is that example's own DOM, read back out.</span>
 </div>
 
-<div class="doc-shell" data-container>
+<main class="docs-shell doc-shell" data-container>
 
 <nav class="doc-nav" aria-label="components">
   <h2>foundation</h2>
@@ -111,12 +111,12 @@
   <h2>the page itself</h2>
   <a href="#layers">layers</a>
   <a href="#serving">two pages, a server</a>
-  <a href="#wrapping">wrapping (visor)</a>
+  <a href="#contract">dom contract</a>
   <a href="#gate-spans">gate spans</a>
   <a href="#open">open</a>
 </nav>
 
-<main>
+<div>
 
 <!-- ═════════════════════════════════════════════════════════════ use ── -->
 <section class="doc-section" id="use" data-component="use">
@@ -133,9 +133,9 @@
   &lt;link rel="stylesheet" href="https://gigantic.dev/ui/ui.css" /&gt;</pre>
 
   <p class="doc-note"><code class="code">.ui</code> is the opt-in base layer: page background, ink,
-    font stack, <code class="code">box-sizing</code>, focus ring. Omit it and only the components
-    style themselves — safe for dropping the library into a page that already has opinions.
-    Put it on <code class="code">&lt;body&gt;</code> rather than <code class="code">&lt;html&gt;</code>
+    font stack, <code class="code">box-sizing</code>, focus ring and the reset. Omit it and nothing
+    is styled but the classes and attributes you use, and <code class="code">[hidden]</code> — safe for dropping the library into a page
+    that already has opinions. Put it on <code class="code">&lt;body&gt;</code> rather than <code class="code">&lt;html&gt;</code>
     when anything reads <code class="code">body</code>'s background — see
     <a class="link" href="#theming">two rules that bite</a>.</p>
 
@@ -149,15 +149,12 @@
     <code class="code">[aria-current]</code>, <code class="code">[aria-disabled]</code>,
     <code class="code">[aria-invalid]</code> and <code class="code">:disabled</code>.</p>
 
-  <p class="doc-note">The component names are the documentation; everything else is discoverable by
-    reading <code class="code">ui.css</code>: layout and type sit in its base layer, every other
-    family in its components layer under a <code class="code">/* ── name ── */</code> banner —
-    related families share one (chip with the status dot; code, kbd and metric with the
-    readout).</p>
+  <p class="doc-note">Layout and type sit in <code class="code">ui.css</code>'s base layer, every
+    other family in its components layer under a <code class="code">/* ── name ── */</code>
+    banner.</p>
 
-  <p class="doc-note">MIT © 2026 Joshua Geschwendt — full text in <code class="code">LICENSE</code>.
-    The vendored Phosphor glyphs carry their own MIT notice in <code class="code">icons/LICENSE</code>;
-    both travel with the files.</p>
+  <p class="doc-note">MIT — <code class="code">LICENSE</code>; the vendored Phosphor glyphs carry
+    their own in <code class="code">icons/LICENSE</code>.</p>
 </section>
 
 <!-- ══════════════════════════════════════════════════════════ tokens ── -->
@@ -194,10 +191,7 @@
     </div>
   </figure>
 
-  <h3 class="doc-h3">The token contract</h3>
-  <p class="doc-note">Light is the ground truth: every token has its definition on bare
-    <code class="code">:root</code>, and the dark blocks only reassign. A token defined
-    <em>only</em> inside a dark block is undefined for a light viewer.</p>
+  <h3 class="doc-h3">Groups</h3>
   <table data-table>
     <thead><tr><th>group</th><th>tokens</th><th>light → dark</th></tr></thead>
     <tbody>
@@ -218,7 +212,7 @@
       </tr>
       <tr>
         <td class="table-mono">status</td>
-        <td><code class="code">--ui-ok</code> <code class="code">--ui-warn</code> <code class="code">--ui-warn-ink</code> <code class="code">--ui-danger</code> <code class="code">--ui-info</code>, each with a <code class="code">-soft</code></td>
+        <td><code class="code">--ui-ok</code> <code class="code">--ui-warn</code> <code class="code">--ui-warn-ink</code> <code class="code">--ui-danger</code> <code class="code">--ui-info</code>, each but the ink with a <code class="code">-soft</code></td>
         <td>five hues, and only five</td>
       </tr>
       <tr>
@@ -234,7 +228,7 @@
       <tr>
         <td class="table-mono">depth</td>
         <td><code class="code">--ui-shadow-sm|md|lg</code> <code class="code">--ui-glow</code></td>
-        <td><code class="code">--ui-glow: none</code> → a brass halo</td>
+        <td><code class="code">--ui-glow: none</code> → a brass halo; darker shadows</td>
       </tr>
       <tr>
         <td class="table-mono">motion</td>
@@ -266,10 +260,8 @@
     <p class="eyebrow">foundation</p>
     <h2 class="h1">Token reference</h2>
     <p class="lead">Every <code class="code">--ui-*</code> token the library declares on
-      <code class="code">:root</code>, one row each, light beside dark — the per-component hooks
-      are in the hooks table above. The rows are parsed out of
-      <code class="code">ui.css</code> when this page loads — the same stylesheet the page is
-      wearing — so the reference cannot drift from the tokens it documents.</p>
+      <code class="code">:root</code>, light beside dark, parsed out of the
+      <code class="code">ui.css</code> this page wears when it loads, so it cannot drift.</p>
   </header>
 
   <p class="doc-note">Swatches are painted from the parsed literal, not through
@@ -308,18 +300,11 @@
     </tbody>
   </table>
 
-  <p class="doc-note"><code class="code">data-theme="light"</code> needs no block of its own: it
-    switches the dark media block off, and bare <code class="code">:root</code> is light.</p>
-
-  <figure class="figure">
-    <img class="figure-light" src="figures/themes.png" alt="Three selectors in resolution order, :root, prefers-color-scheme: dark (unless data-theme=&quot;light&quot;) and :root[data-theme=&quot;dark&quot;], then the Sage and Brass themes side by side as token swatches with their hex values." />
-    <img class="figure-dark" src="figures/themes-dark.png" alt="" aria-hidden="true" loading="lazy" />
-    <figcaption>The two themes token by token, and the order that picks one: <code class="code">:root</code> is Sage, the system's dark is Brass, and <code class="code">data-theme</code> overrides both. Source: Claude Design canvas <a href="https://claude.ai/artifact/9SNgMFS1dsMhmN8zarPh2s">ui figures</a>, board Themes.</figcaption>
-  </figure>
-
   <!-- ※ theming-contract -->
-  <p class="doc-note">That is the whole contract. The toggle in this page's appbar is exactly it —
-    three buttons writing (or removing) one attribute:</p>
+  <p class="doc-note"><code class="code">data-theme="light"</code> needs no block of its own: it
+    switches the dark media block off, and bare <code class="code">:root</code> is light. A token
+    defined only inside a dark block is undefined for a light viewer. The appbar's toggle is the
+    whole contract — three buttons writing or removing one attribute:</p>
   <pre class="readout">document.documentElement.dataset.theme = "dark";   <span class="readout-key">// explicit</span>
 document.documentElement.removeAttribute("data-theme");  <span class="readout-key">// back to the system</span></pre>
 
@@ -371,19 +356,16 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
     never seen.</p>
 
   <h3 class="doc-h3">Sage and brass</h3>
-  <p class="doc-note">Two voices, one per theme. <strong>Sage</strong> carries light mode:
-    grey-leaning and dried-herb, hue 124 at 28% saturation, nothing like emerald.
-    <code class="code">#476349</code> is the accent and <code class="code">--ui-ok</code> both;
-    <code class="code">#eaefe9</code> is its tint. The light neutrals carry the same faint sage cast,
-    a hair warmer and greyer than before, so the surfaces sit underneath the accent instead of arguing
-    with it.</p>
-  <p class="doc-note"><strong>Brass</strong> carries dark mode, taken from the orrery atlas:
-    <code class="code">#cfa14d</code>. It is the accent and nothing else. Warn used to be brass too —
-    gold was that theme's whole voice and a warning read as emphasis — but a warning that is
-    indistinguishable from the accent cannot warn, so warn moved to <strong>orange</strong>:
-    <code class="code">#f5893a</code> in dark, <code class="code">#c86a17</code> in light. Hue 25–28
-    against brass's 39, at 90% saturation against brass's 58, and far enough from danger's red (hue 4
-    dark, 358 light) to stay its own signal. Dark <code class="code">--ui-ok</code> is the sage lifted
+  <p class="doc-note">Two voices, one per theme; saturations below are HSL. <strong>Sage</strong>
+    carries light mode: grey-leaning and dried-herb, hue 124 at 16% saturation, nothing like
+    emerald. <code class="code">#476349</code> is the accent and <code class="code">--ui-ok</code>
+    both; <code class="code">#eaefe9</code> is its tint. The light neutrals carry the same faint sage
+    cast, so the surfaces sit underneath the accent instead of arguing with it.</p>
+  <p class="doc-note"><strong>Brass</strong> carries dark mode: <code class="code">#cfa14d</code>,
+    the accent and nothing else. A warning indistinguishable from the accent cannot warn, so warn is
+    <strong>orange</strong>: <code class="code">#f5893a</code> in dark, <code class="code">#c86a17</code>
+    in light. Hue 25–28 against brass's 39, dark's at 90% saturation against brass's 58, and far enough from
+    danger's red (hue 4 dark, 358 light) to stay its own signal. Dark <code class="code">--ui-ok</code> is the sage lifted
     to <code class="code">#8fae94</code> and luminance-matched to brass (8.2 vs 8.4 on
     <code class="code">--ui-bg</code>), so the green and the gold never fight for the eye.</p>
   <p class="doc-note">Measured: sage on white 6.7:1, on its own tint 5.7:1, white-on-sage 6.7:1;
@@ -402,8 +384,7 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
     and fills keep <code class="code">--ui-warn</code>. In dark mode the ink aliases straight back to
     warn: <code class="code">#f5893a</code> is 8.1:1 on <code class="code">--ui-bg</code>, 7.7:1 on
     <code class="code">--ui-surface</code>, and 6.8:1 on its own tint, so one value carries fill and
-    sentence both. A light-mode warn can carry a sentence, and the standing contrast exception stays
-    closed.</p>
+    sentence both.</p>
 
   <h3 class="doc-h3">Two rules that bite</h3>
   <p class="doc-note"><strong>On <code class="code">&lt;html&gt;</code>, <code class="code">&lt;body&gt;</code>
@@ -476,16 +457,11 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
       <code class="code">&lt;button&gt;</code> still looks like a button, and headings keep their size
       — a semantic library whose bare markup lies is worse than no library. Removing list markers is
       a decision the markup makes with <code class="code">role="list"</code>.</li>
-    <li><strong>No double reset.</strong> Loading <code class="code">ui.css</code> next to Tailwind
-      gives you Preflight <em>and</em> this, and the two disagree about
-      <code class="code">&lt;ul&gt;</code> and <code class="code">&lt;button&gt;</code>. Imported into
-      Tailwind's <code class="code">components</code> layer, every <code class="code">ui</code> layer
-      sorts after Preflight's <code class="code">base</code>, so the classed components keep their
-      padding, margins and borders. Bare markup is another matter: the scoped reset leaves lists,
-      heading sizes and <code class="code">&lt;button&gt;</code> chrome to the UA rather than restating
-      them, so Preflight still strips those, inside <code class="code">.ui</code> too. If you own the
-      Tailwind config, disabling Preflight leaves the scoped reset as the only one. See
-      <a class="link" href="#tailwind">Tailwind</a>.</li>
+    <li><strong>Beside Tailwind, Preflight still strips bare markup.</strong> The scoped reset
+      leaves lists, heading sizes and <code class="code">&lt;button&gt;</code> chrome to the UA
+      rather than restating them, so Preflight strips those inside <code class="code">.ui</code>
+      too; the classed components keep theirs. Disabling Preflight leaves the scoped reset as the
+      only one. See <a class="link" href="#tailwind">Tailwind</a>.</li>
   </ul>
 </section>
 
@@ -564,7 +540,7 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
     <tbody>
       <tr data-class="row"><td class="table-mono">.row</td><td>wrapping flex row, centred cross-axis</td></tr>
       <tr data-class="stack"><td class="table-mono">.stack</td><td>vertical flow with one gap</td></tr>
-      <tr data-class="spacer"><td class="table-mono">.spacer</td><td><code class="code">flex: 1</code> — pushes what follows to the end</td></tr>
+      <tr data-class="spacer"><td class="table-mono">.spacer</td><td><code class="code">flex: 1 1 auto</code> — pushes what follows to the end</td></tr>
       <tr data-class="hr"><td class="table-mono">.hr</td><td>a one-token rule</td></tr>
     </tbody>
   </table>
@@ -592,8 +568,7 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
   &lt;div data-grid style="--ui-grid-min: 340px"&gt;…&lt;/div&gt;
   &lt;table data-table class="table-hover"&gt;…&lt;/table&gt;
 &lt;/main&gt;</pre>
-  <p class="doc-note">The <code class="code">--ui-container</code> / <code class="code">--ui-grid-min</code>
-    hooks keep working. Every other component stays a class, including the table modifiers
+  <p class="doc-note">Every other component is a class, including the table modifiers
     (<code class="code">.table-hover</code>, <code class="code">.table-mono</code>,
     <code class="code">.table-num</code>, <code class="code">.table-wrap</code>), which Tailwind does not
     claim.</p>
@@ -688,9 +663,6 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
     <h2 class="h1">Inputs &amp; selects</h2>
     <p class="lead">A field is a label, a control and an optional hint. Validity is
       <code class="code">aria-invalid</code>, because the attribute already exists.</p>
-    <p class="lead">On iOS only, every control here is floored at 16px — Safari zooms the
-      viewport in on a focused field under that and never zooms back out — so the compact
-      sizes below stay compact everywhere the zoom cannot happen.</p>
   </header>
 
   <figure class="doc-ex" data-example="form-field">
@@ -777,8 +749,8 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
   .input, .input-lg, .input-sm, .select, .select-sm, .textarea { font-size: 16px; }
 }</pre>
   <p class="doc-note"><code class="code">-webkit-touch-callout</code> is WebKit-on-iOS and nothing
-    else, which is the point: the compact scale is untouched everywhere the zoom cannot happen. The two
-    usual fixes are worse — <code class="code">maximum-scale=1</code> in the viewport meta buys it by
+    else, so the compact scale is untouched everywhere the zoom cannot happen. The two usual fixes
+    are worse — <code class="code">maximum-scale=1</code> in the viewport meta buys it by
     taking pinch-zoom away from everyone, and a blanket 16px inflates every toolbar on desktop. The
     content-sized widths (<code class="code">.input-num</code>'s <code class="code">8ch</code>,
     <code class="code">.select-sm</code>'s <code class="code">auto</code>) grow with the text on iOS
@@ -1312,7 +1284,7 @@ strip.classList.add("strip-danger");</pre>
       <tr data-class="listrow"><td class="table-mono">.listrow</td><td>a row: name, meta, actions</td></tr>
       <tr data-class="is-current"><td class="table-mono">.is-current</td><td>fills the row and promotes the meta from faint to muted ink — faint loses AA against a tint</td></tr>
       <tr data-class="is-busy"><td class="table-mono">.is-busy</td><td>pulses; stops under <code class="code">prefers-reduced-motion</code> inside <code class="code">.ui</code></td></tr>
-      <tr data-class="is-warned"><td class="table-mono">.is-warned</td><td>rail and name only — it deliberately does <em>not</em> fill, because two tints in one list read as one muddled emphasis and selection owns the tint. The split was forced when warn and accent were the same brass in dark; warn is orange now, and the split is kept because it was right on its own terms</td></tr>
+      <tr data-class="is-warned"><td class="table-mono">.is-warned</td><td>rail and name only — it does <em>not</em> fill: two tints in one list read as one muddled emphasis, and selection owns the tint</td></tr>
     </tbody>
   </table>
 </section>
@@ -1406,7 +1378,7 @@ strip.classList.add("strip-danger");</pre>
     <p class="eyebrow">details</p>
     <h2 class="h1">Icon</h2>
     <p class="lead">A 28-glyph <a class="link" href="https://phosphoricons.com">Phosphor</a>
-      subset, regular weight, vendored. Nothing is fetched at runtime.</p>
+      subset, regular weight, vendored and inlined; nothing is fetched at runtime.</p>
   </header>
 
   <figure class="doc-ex" data-example="icon-sizes">
@@ -1424,8 +1396,7 @@ strip.classList.add("strip-danger");</pre>
 
   <p class="doc-note">Inline the sprite once per document. An external
     <code class="code">&lt;use href="file.svg#id"&gt;</code> does not resolve over
-    <code class="code">file://</code> and costs a request over HTTP — which is one reason this repo
-    ships a server.</p>
+    <code class="code">file://</code> and costs a request over HTTP.</p>
   <pre class="readout">&lt;body&gt;
   &lt;!-- paste icons/sprite.svg here --&gt;
   &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="#ph-microphone"&gt;&lt;/use&gt;&lt;/svg&gt;</pre>
@@ -1433,9 +1404,9 @@ strip.classList.add("strip-danger");</pre>
   <h3 class="doc-h3">The subset</h3>
   <div class="doc-icons" id="icon-grid"></div>
   <p class="doc-note">To add one, drop its file into <code class="code">icons/svg/</code> from
-    <code class="code">@phosphor-icons/core@2.x/assets/regular/</code> and append a matching
-    <code class="code">&lt;symbol&gt;</code> to the sprite. MIT © 2023 Phosphor Icons — full text in
-    <code class="code">icons/LICENSE</code>.</p>
+    <code class="code">@phosphor-icons/core@2.x/assets/regular/</code> and add a matching
+    <code class="code">&lt;symbol&gt;</code> to <code class="code">icons/sprite.svg</code> and to the
+    sprite inlined in each page; the suite fails until all four agree.</p>
 </section>
 
 <!-- ════════════════════════════════════════════════════════════ misc ── -->
@@ -1528,8 +1499,7 @@ strip.classList.add("strip-danger");</pre>
     <code class="code">.docs-section</code>, <code class="code">.docs-foot</code>,
     <code class="code">pre.snippet</code> / <code class="code">pre.tree</code>,
     <code class="code">.snippet-note</code>, <code class="code">ul.claims</code>,
-    <code class="code">ol.steps</code>, <code class="code">figure.figure</code> with
-    <code class="code">.figure-light</code> / <code class="code">.figure-dark</code>. Consumers link
+    <code class="code">ol.steps</code>, <code class="code">figure.figure</code>. Consumers link
     both from the CDN, then their own <code class="code">page.css</code> for what is truly theirs:</p>
   <pre class="readout">&lt;link rel="stylesheet" href="https://gigantic.dev/ui/ui.css" /&gt;
 &lt;link rel="stylesheet" href="https://gigantic.dev/ui/docs.css" /&gt;
@@ -1545,25 +1515,15 @@ strip.classList.add("strip-danger");</pre>
     <strong>640px</strong> (phone).</p>
 
   <h3 class="doc-h3">Figures</h3>
-  <p class="doc-note">A figure is a board from the project's Claude Design canvas
-    (<code class="code">&lt;project&gt; figures</code>), rendered to
-    <code class="code">docs/figures/&lt;name&gt;.png</code> at 2× with its source read back into
-    <code class="code">docs/figures/project/</code>. <code class="code">figure.figure</code> frames it —
-    <code class="code">ui-bg</code> behind the image, a <code class="code">ui-border</code> hairline,
-    <code class="code">ui-radius-lg</code> corners — and sets the caption in
-    <code class="code">ui-fg-faint</code> at the prose measure. Each board renders twice,
-    <code class="code">&lt;name&gt;.png</code> and <code class="code">&lt;name&gt;-dark.png</code> — the
-    dark one derived at export by swapping every gigantic colour token's light value for its dark one,
-    never drawn twice — and the figure carries both: <code class="code">.figure-light</code> shows by
-    default, <code class="code">.figure-dark</code> wherever ui.css resolves Brass
-    (<code class="code">prefers-color-scheme: dark</code> unless
-    <code class="code">data-theme="light"</code>, or <code class="code">data-theme="dark"</code>). The
-    caption names its source:</p>
-  <pre class="readout">&lt;figure class="figure"&gt;
-  &lt;img class="figure-light" src="figures/&lt;name&gt;.png" alt="…" /&gt;
-  &lt;img class="figure-dark" src="figures/&lt;name&gt;-dark.png" alt="" aria-hidden="true" loading="lazy" /&gt;
-  &lt;figcaption&gt;… Source: Claude Design canvas &lt;a href="&lt;canvas url&gt;"&gt;&lt;project&gt; figures&lt;/a&gt;, board &lt;name&gt;.&lt;/figcaption&gt;
-&lt;/figure&gt;</pre>
+  <p class="doc-note">A figure is drawn in the page — HTML boxes, inline SVG or a chart — on the
+    <code class="code">--ui-*</code> tokens, so it themes itself; <a class="link" href="#layers">Layers</a>
+    is one. <code class="code">figure.figure</code> frames it at the container width with its
+    caption in <code class="code">--ui-fg-faint</code> at the prose measure. An
+    <code class="code">&lt;img&gt;</code> child gets <code class="code">--ui-bg</code>, a
+    <code class="code">--ui-border</code> hairline and <code class="code">--ui-radius-lg</code>
+    corners, and an image pair marked <code class="code">.figure-light</code> /
+    <code class="code">.figure-dark</code> shows the one matching the theme
+    <code class="code">ui.css</code> resolves.</p>
 
   <p class="doc-note">Consumers link latest, so every change to <code class="code">ui.css</code> or
     <code class="code">docs.css</code> is <strong>additive</strong> or ships together with the consumer
@@ -1607,10 +1567,19 @@ strip.classList.add("strip-danger");</pre>
       <code class="code">docs.css</code>. A page's own unlayered rules come after all of them and win.</p>
   </header>
 
-  <figure class="figure">
-    <img class="figure-light" src="figures/layers.png" alt="Four cascade layers left to right, ui.tokens, ui.base, ui.components and ui.docs, ending at the page's own unlayered stylesheet; below ui.base, the .ui opt-in and the one unscoped [hidden] rule." />
-    <img class="figure-dark" src="figures/layers-dark.png" alt="" aria-hidden="true" loading="lazy" />
-    <figcaption>Weakest on the left. <code class="code">ui.base</code> paints the page only under <code class="code">.ui</code>; the one rule that needs no class is <code class="code">[hidden]</code>, whose <code class="code">!important</code> runs the layer order backwards. Source: Claude Design canvas <a href="https://claude.ai/artifact/9SNgMFS1dsMhmN8zarPh2s">ui figures</a>, board Layers.</figcaption>
+  <figure class="figure doc-layers">
+    <div class="doc-layers-frame">
+      <div class="doc-layers-box"><span class="doc-layers-name">① ui.tokens</span><span class="doc-layers-file">ui.css · docs.css</span><span>every <code class="code">--ui-*</code> value; nothing here paints</span></div>
+      <svg class="doc-layers-arrow" viewBox="0 0 32 8" aria-hidden="true"><defs><marker id="doc-layers-head" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" /></marker></defs><path d="M0 4H32" /></svg>
+      <div class="doc-layers-box"><span class="doc-layers-name">② ui.base</span><span class="doc-layers-file">ui.css</span><span>the reset and ground under <code class="code">.ui</code>; type and layout classes; <code class="code">[hidden]</code></span></div>
+      <svg class="doc-layers-arrow" viewBox="0 0 32 8" aria-hidden="true"><path d="M0 4H32" /></svg>
+      <div class="doc-layers-box"><span class="doc-layers-name">③ ui.components</span><span class="doc-layers-file">ui.css</span><span>every component class; section order is cascade order</span></div>
+      <svg class="doc-layers-arrow" viewBox="0 0 32 8" aria-hidden="true"><path d="M0 4H32" /></svg>
+      <div class="doc-layers-box"><span class="doc-layers-name">④ ui.docs</span><span class="doc-layers-file">docs.css</span><span>the docs shell</span></div>
+      <svg class="doc-layers-arrow" viewBox="0 0 32 8" aria-hidden="true"><path d="M0 4H32" /></svg>
+      <div class="doc-layers-box doc-layers-page"><span class="doc-layers-name">⑤ your page</span><span class="doc-layers-file">unlayered</span><span>beats every layer, whatever the specificity</span></div>
+    </div>
+    <figcaption>Weakest on the left: a later layer wins any tie an earlier one leaves, at any specificity; <code class="code">[hidden]</code>'s <code class="code">!important</code> runs the order backwards.</figcaption>
   </figure>
 </section>
 
@@ -1640,39 +1609,19 @@ strip.classList.add("strip-danger");</pre>
     edit to <code class="code">ui.css</code> shows on reload, and redirects <code class="code">/</code>
     to the docs.</p>
 
-  <p class="doc-note">The demo still opens straight off disk. This page does not, quite — its
+  <p class="doc-note">The demo opens straight off disk. This page's
     <a class="link" href="#token-reference">token reference</a> fetches <code class="code">ui.css</code>,
-    which <code class="code">file://</code> refuses, so that table renders empty — and neither page can
-    be <em>wrapped</em> off disk, which is the real reason the server exists.</p>
+    which <code class="code">file://</code> refuses, so off disk that table renders empty.</p>
 </section>
 
-<!-- ════════════════════════════════════════════════════════ wrapping ── -->
-<section class="doc-section" id="wrapping" data-component="wrapping">
+<!-- ════════════════════════════════════════════════════════ contract ── -->
+<section class="doc-section" id="contract" data-component="contract">
   <header class="stack">
     <p class="eyebrow">the page itself</p>
-    <h2 class="h1">Wrapping (visor)</h2>
-    <p class="lead">This page is served, not opened, so it can be developed <em>through</em>
-      <strong>visor</strong> — a local reverse proxy
-      that puts a rail beside the app and lets a comment thread be anchored to any element on it.</p>
+    <h2 class="h1">DOM contract</h2>
+    <p class="lead">Every element on this page can be named by what it documents, not by its
+      position. Walk up from any element:</p>
   </header>
-
-  <pre class="readout">./serve.py <span class="readout-key"># http://127.0.0.1:8080/docs/</span>
-visor 8080 <span class="readout-key"># wrap it — the rail appears beside this page</span>
-visor -- python3 serve.py <span class="readout-key"># or let visor own the port and spawn the server</span></pre>
-
-  <p class="doc-note">visor asks the wrapped app for almost nothing: it forwards every request that
-    is not its own <code class="code">/__visor/*</code> route, and splices its script tags in
-    before <code class="code">&lt;/head&gt;</code>. What it <em>does</em> need is a page whose
-    elements can be named. Its threads grow a CSS selector one ancestor at a time, preferring
-    <code class="code">id</code> → <code class="code">data-testid</code> →
-    <code class="code">data-component</code> → <code class="code">aria-label</code> → stable
-    classes → position, and skipping anything that looks like build output. A page of hashed class
-    names gives it nothing but position, and a thread anchored to
-    <code class="code">div:nth-child(7) &gt; div:nth-child(2)</code> is a thread that dies at the
-    next edit.</p>
-
-  <p class="doc-note">So this page publishes a small <strong>semantic DOM contract</strong>, in the
-    shape ra's workbench uses. Walk up from any click target:</p>
 
   <table data-table>
     <thead><tr><th>attribute</th><th>on</th><th>resolves</th></tr></thead>
@@ -1683,32 +1632,19 @@ visor -- python3 serve.py <span class="readout-key"># or let visor own the port 
       <tr><td class="table-mono">data-live</td><td>the rendered block</td><td>marks the DOM that <em>is</em> the documented markup</td></tr>
       <tr><td class="table-mono">data-code-for</td><td>the markup pane</td><td>the <code class="code">data-example</code> it was generated from</td></tr>
       <tr><td class="table-mono">data-class</td><td>a variants-table row</td><td>the class or attribute selector that row documents</td></tr>
-      <tr><td class="table-mono">data-token</td><td>a swatch or hooks row</td><td>the token it documents</td></tr>
+      <tr><td class="table-mono">data-token</td><td>a swatch, hooks or token-reference row</td><td>the token it documents</td></tr>
     </tbody>
   </table>
 
-  <p class="doc-note">Every section id is also its component name, so a selector visor derives —
-    <code class="code">#button [data-example="button-group"]</code> — reads as the sentence a
-    reviewer would have typed anyway, and survives everything except renaming the component.</p>
-
-  <p class="doc-note"><code class="code">window.__uiDocs.resolve(element)</code> is the reference
-    reader: it performs exactly that walk and returns
-    <code class="code">{ component, section, example, class?, token?, markup? }</code>. A wrapper
-    may reimplement it — but if the two disagree, the attributes are right.</p>
-
-  <p class="doc-note">Three things the server does on visor's behalf, none of them optional:
-    it speaks HTTP/1.1 with keep-alive (an iframe reloading a page's whole subresource set over
-    connection-per-request is visibly slow); it threads its handler, so the three stylesheets and the two
-    scripts are not serialised behind each other; and it sends no
-    <code class="code">Content-Security-Policy</code> at all — a blocking CSP fails <em>silently</em>
-    under visor, with no console error and no network request, just chrome that never appears.</p>
-
-  <p class="doc-note">Spawn names the interpreter because visor resolves the command through
-    <code class="code">$PATH</code> only, so <code class="code">./serve.py</code> is not found. visor
-    writes <code class="code">.visor/</code> into the directory it runs from; it is gitignored here.</p>
+  <p class="doc-note">Every section id is also its component name, so a selector such as
+    <code class="code">#button [data-example="button-group"]</code> reads as the sentence a reviewer
+    would type and survives everything but renaming the component.
+    <code class="code">window.__uiDocs.resolve(element)</code> performs that walk and returns
+    <code class="code">{ component, section, example, class?, token?, markup? }</code>; if a
+    reimplementation disagrees, the attributes are right.</p>
 </section>
 
-<!-- ════════════════════════════════════════════════════════════ open ── -->
+<!-- ══════════════════════════════════════════════════════ gate spans ── -->
 <section class="doc-section" id="gate-spans" data-component="gate-spans">
   <header class="stack">
     <p class="eyebrow">the page itself</p>
@@ -1718,15 +1654,15 @@ visor -- python3 serve.py <span class="readout-key"># or let visor own the port 
       (<code class="code">stele.check</code>, <code class="code">stele.emit</code>, <code class="code">install</code> and
       <code class="code">test</code>), so floodgate's page shows which steps cost the time and CPU.</p>
   </header>
-  <p><code class="code">check</code> only wraps <code class="code">check:steps</code> in its root span; the steps live there.
-    A step is wrapped in <code class="code">mise run span -- &lt;name&gt; [--attr k=v]… -- &lt;cmd…&gt;</code>
-    (<code class="code">.mise/tasks/span</code>): it execs <code class="code">floodgate span</code> when
-    <code class="code">floodgate</code> is on PATH, else the command after the second <code class="code">--</code>, so
-    a machine without floodgate, CI included, gates as before. To add a step, put it in the
-    <code class="code">check:steps</code> task's <code class="code">run</code> list wrapped the same way; a step left
-    bare is time no span explains. The pre-push hook runs <code class="code">mise run check</code>.</p>
+  <p class="doc-note"><code class="code">check</code> wraps <code class="code">check:steps</code> in its root span;
+    each step there is wrapped in <code class="code">mise run span -- &lt;name&gt; [--attr k=v]… -- &lt;cmd…&gt;</code>
+    (<code class="code">.mise/tasks/span</code>), which execs <code class="code">floodgate span</code> when
+    <code class="code">floodgate</code> is on PATH and the bare command otherwise. A new step goes in
+    <code class="code">check:steps</code>, wrapped the same way; a bare step is time no span explains. The pre-push
+    hook runs <code class="code">mise run check</code>.</p>
 </section>
 
+<!-- ════════════════════════════════════════════════════════════ open ── -->
 <section class="doc-section" id="open" data-component="open">
   <header class="stack">
     <p class="eyebrow">the page itself</p>
@@ -1736,9 +1672,9 @@ visor -- python3 serve.py <span class="readout-key"># or let visor own the port 
 
   <h3 class="doc-h3">Hazards</h3>
   <ul class="claims" role="list">
-    <li><strong>Everything here is public.</strong> GitHub Pages serves the repository root
-      (<code class="code">index.html</code> redirects to <code class="code">docs/</code>), so every file in it is
-      published (unverified 2026-10-13: the Pages API was unreachable from the shift sandbox).</li>
+    <li><strong>Everything here is public.</strong> GitHub Pages serves the repository root of
+      <code class="code">main</code> (<code class="code">index.html</code> redirects to <code class="code">docs/</code>),
+      so every file in it is published.</li>
     <li><strong>Component order is cascade order.</strong> Inside <code class="code">ui.components</code> a later
       section wins a same-specificity tie with an earlier one; never reorder sections to match a table.</li>
     <li><strong>The suite binds loopback sockets.</strong> <code class="code">mise run test</code> installs its dev dependencies (happy-dom, tailwindcss), then starts
@@ -1755,27 +1691,12 @@ visor -- python3 serve.py <span class="readout-key"># or let visor own the port 
     <li><strong>Browser coverage.</strong> <code class="code">test/scripts.test.ts</code> runs <code class="code">theme.js</code>, <code class="code">docs.js</code>
       and the demo script over each page in happy-dom, which has no layout: scrollspy's callback is fed by
       hand and nothing is painted. A headless agent-browser probe over <code class="code">serve.py</code> would
-      cover real intersection and the cascade traps as rendered.</li>
-    <li><strong>visor spawn.</strong> <code class="code">visor -- ./serve.py</code> fails: visor resolves the child
-      through <code class="code">System.find_executable</code>, which searches <code class="code">$PATH</code> only. The
-      runbooks here name <code class="code">python3 serve.py</code>; visor treating a path-qualified command as a path
-      would fix it for every repo.</li>
-    <li><strong>Stale claims, each awaiting its owner's word on the fix.</strong> visor's stable attributes are <code class="code">data-testid</code>,
-      <code class="code">data-component</code> and <code class="code">aria-label</code>, and an <code class="code">id</code>
-      ends the walk, so it never reads <code class="code">data-example</code>; its fallback is
-      <code class="code">:nth-of-type</code>, not <code class="code">:nth-child</code>. <code class="code">visor 8080</code>
-      serves the rail on visor's own port (9000 attach, 3000 spawn), not 8080. Sage's "28% saturation" is HSV; in HSL,
-      the unit brass and warn are quoted in, it is 16%. "Omit <code class="code">.ui</code> and only the components style
-      themselves" overlooks the type and layout classes in <code class="code">ui.base</code>, which are unscoped.</li>
-    <li><strong>Redraw Themes ③.</strong> The board still draws <code class="code">:root[data-theme]</code> as one
-      selector for both values; ui.css has only <code class="code">:root[data-theme="dark"]</code>, and
-      <code class="code">"light"</code> switches ② off. Redraw it on the canvas, then <code class="code">mise run figures</code>
-      (owner-only: the render needs agent-browser).</li>
+      cover real intersection, the cascade traps and the figure as rendered.</li>
   </ol>
 </section>
 
-</main>
 </div>
+</main>
 
 <script src="docs.js"></script>
 </body>

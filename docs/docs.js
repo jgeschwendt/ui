@@ -316,10 +316,10 @@ for (const sym of document.querySelectorAll("symbol[id^='ph-']")) {
   );
 }
 
-/* ──────────────────────────────────────────────────────────── wrapping ── */
+/* ──────────────────────────────────────────────────────── dom contract ── */
 
-/* The reference reader for the contract documented in §Wrapping. A wrapper may
-   reimplement the walk; if the two disagree, the attributes are right. */
+/* The reference reader for the contract documented in §DOM contract; if a
+   reimplementation disagrees, the attributes are right. */
 
 function resolve(element) {
   if (!(element instanceof Element)) return null;

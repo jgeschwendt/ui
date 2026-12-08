@@ -3,12 +3,12 @@
   "landmarks": {
     "tailwind-compatibility": {
       "file": "docs/index.html",
-      "line": 1483,
+      "line": 1454,
       "node": "docs"
     },
     "theming-contract": {
       "file": "docs/index.html",
-      "line": 320,
+      "line": 303,
       "node": "docs"
     },
     "whole-library": {
@@ -26,11 +26,11 @@
           "enforced_by": "test/contract.test.ts",
           "id": "tailwind-compatibility",
           "kind": "invariant",
-          "resolved": "docs/index.html:1483",
+          "resolved": "docs/index.html:1454",
           "text": "every rule sits in ui.tokens, ui.base or ui.components, declared in that order before any rule",
           "verified": {
             "digest": null,
-            "sha": "920bc75b752e2064c6c812c97beceeaa2f12116c"
+            "sha": "733b267481326d09a14e709bad165faa6067a2e3"
           }
         },
         {
@@ -38,11 +38,11 @@
           "enforced_by": "test/contract.test.ts",
           "id": "theming-contract",
           "kind": "invariant",
-          "resolved": "docs/index.html:320",
+          "resolved": "docs/index.html:303",
           "text": ":root declares every token; theme blocks only reassign",
           "verified": {
             "digest": null,
-            "sha": "920bc75b752e2064c6c812c97beceeaa2f12116c"
+            "sha": "733b267481326d09a14e709bad165faa6067a2e3"
           }
         },
         {
@@ -54,7 +54,7 @@
           "text": "ui.css is the whole library — no build step, no framework dependency, no network requests",
           "verified": {
             "digest": null,
-            "sha": "920bc75b752e2064c6c812c97beceeaa2f12116c"
+            "sha": "733b267481326d09a14e709bad165faa6067a2e3"
           }
         }
       ],
@@ -113,7 +113,7 @@
       },
       "id": "docs",
       "kind": "container",
-      "purpose": "the reference page (index.html, page.css, docs.js — its token table reads ui.css live; its open section is what is unsettled), theme.js (both pages' toggle), figures/ (boards + source)."
+      "purpose": "the reference page (index.html, page.css, docs.js — its token table reads ui.css live; its open section is what is unsettled), theme.js (both pages' toggle); figures drawn in the page."
     },
     "icons": {
       "budget": null,
@@ -147,7 +147,7 @@
       },
       "id": "test",
       "kind": "container",
-      "purpose": "contract.test.ts — class/token snapshot, layers and :root, cascade traps, docs.css shell, glyphs, figures, Tailwind import, serve.py live; scripts.test.ts — both page scripts in happy-dom."
+      "purpose": "contract.test.ts — class/token snapshot, layers and :root, cascade traps, docs.css shell, glyphs, in-page figures, Tailwind import, serve.py live; scripts.test.ts — both page scripts in happy-dom."
     }
   },
   "version": 2

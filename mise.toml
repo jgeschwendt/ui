@@ -19,10 +19,6 @@ run = [
   { task = "test" },
 ]
 
-[tasks.figures]
-description = "Render every Claude Design board under docs/figures/project/ to its PNG (agent-browser, 2×)"
-run = "sh docs/figures/export.sh"
-
 [tasks.serve]
 description = "Serve the docs and the demo (http://127.0.0.1:8080/docs/)"
 run = "python3 serve.py"
