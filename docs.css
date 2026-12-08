@@ -79,43 +79,10 @@
     margin-top: var(--ui-space-4);
   }
 
-  /* a figure is drawn in the page on the tokens; an image child keeps its own
-     frame on ui-bg so it never lands as a bare slab */
+  /* a figure is drawn in the page on the tokens */
   figure.figure {
     margin: var(--ui-space-5) 0;
     max-width: var(--ui-container, 100rem);
-  }
-
-  figure.figure > img {
-    background: var(--ui-bg);
-    border: 1px solid var(--ui-border);
-    border-radius: var(--ui-radius-lg);
-    display: block;
-    height: auto;
-    width: 100%;
-  }
-
-  /* an image pair, one per theme, resolves exactly as ui.css picks its theme */
-  figure.figure > .figure-dark {
-    display: none;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) figure.figure > .figure-light {
-      display: none;
-    }
-
-    :root:not([data-theme="light"]) figure.figure > .figure-dark {
-      display: block;
-    }
-  }
-
-  :root[data-theme="dark"] figure.figure > .figure-light {
-    display: none;
-  }
-
-  :root[data-theme="dark"] figure.figure > .figure-dark {
-    display: block;
   }
 
   figure.figure > figcaption {
