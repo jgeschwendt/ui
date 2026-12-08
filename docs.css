@@ -79,8 +79,8 @@
     margin-top: var(--ui-space-4);
   }
 
-  /* a figure is a Claude Design board exported to PNG (docs/figures/<name>.png),
-     drawn on ui-bg: it keeps its own frame so it never lands as a bare slab */
+  /* a figure is drawn in the page on the tokens; an image child keeps its own
+     frame on ui-bg so it never lands as a bare slab */
   figure.figure {
     margin: var(--ui-space-5) 0;
     max-width: var(--ui-container, 100rem);
@@ -95,8 +95,7 @@
     width: 100%;
   }
 
-  /* each figure ships a light and a dark render (docs/figures/<name>-dark.png);
-     the pair resolves exactly as ui.css picks its theme */
+  /* an image pair, one per theme, resolves exactly as ui.css picks its theme */
   figure.figure > .figure-dark {
     display: none;
   }

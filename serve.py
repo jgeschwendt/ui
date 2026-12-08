@@ -5,17 +5,15 @@ than file-opened.
 Nothing is built: the stylesheet, the pages and the
 icons are already the artifacts. This exists because a page opened off disk is
 a different page — an external `<use href="sprite.svg#id">` does not resolve
-over `file://`, `localStorage` is per-file-origin, and, mainly, a reverse proxy
-cannot wrap a URL that has no origin.
+over `file://`, `localStorage` is per-file-origin, the docs page's token
+reference cannot fetch ui.css, and a reverse proxy cannot wrap a URL that has
+no origin.
 
     ./serve.py                 # http://127.0.0.1:8080/ → /docs/
     ./serve.py --port 4321
-    visor 8080                 # wrap the running server
-    visor -- python3 serve.py  # or let visor own the port and spawn it
 
-In the spawn form (the last line) visor keeps its own port and hands the child an ephemeral one
-through $PORT, which is why the environment beats the built-in default and loses
-to an explicit --port.
+A spawning wrapper hands the child a port through $PORT, which is why the
+environment beats the built-in default and loses to an explicit --port.
 """
 
 import argparse
@@ -29,7 +27,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 class Handler(SimpleHTTPRequestHandler):
     """Static files, with the corrections a dev server owes a wrapper."""
 
-    # Keep-alive: visor proxies every subresource through one upstream client,
+    # Keep-alive: a proxy fetches every subresource through one upstream client,
     # and HTTP/1.0's connection-per-request makes an iframe reload visibly slow.
     protocol_version = "HTTP/1.1"
 
@@ -71,14 +69,13 @@ ap.add_argument(
 ap.add_argument(
     "--host",
     default="127.0.0.1",
-    help="bind address (default: 127.0.0.1 — loopback, like visor)",
+    help="bind address (default: 127.0.0.1, loopback)",
 )
 args = ap.parse_args()
 
 try:
-    # Threaded: a page pulls the stylesheet, the script and the sprite at once,
-    # and under visor it does so from inside an iframe; a single-threaded server
-    # serializes them behind whichever request is slowest.
+    # Threaded: a page pulls its stylesheets and scripts at once; a
+    # single-threaded server serializes them behind whichever request is slowest.
     httpd = ThreadingHTTPServer(
         (args.host, args.port),
         partial(Handler, directory=os.path.dirname(__file__)),

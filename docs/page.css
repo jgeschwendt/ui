@@ -6,23 +6,17 @@ body {
   margin: 0;
 }
 
+/* at phone width the theme control drops under the title rather than widen the page */
+.appbar {
+  flex-wrap: wrap;
+}
+
 .doc-shell {
   align-items: start;
   display: grid;
   gap: var(--ui-space-6);
-  grid-template-columns: 190px minmax(0, 1fr);
+  grid-template-columns: 13.5rem minmax(0, 1fr);
   padding-block: var(--ui-space-5) var(--ui-space-7);
-}
-
-@media (max-width: 860px) {
-  .doc-shell {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .doc-nav {
-    position: static;
-    max-height: none;
-  }
 }
 
 /* ── the index rail ── */
@@ -32,6 +26,18 @@ body {
   overflow-y: auto;
   position: sticky;
   top: var(--ui-space-4);
+}
+
+/* docs.css's 900px desktop constant; after .doc-nav, which it overrides */
+@media (max-width: 899px) {
+  .doc-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-nav {
+    max-height: none;
+    position: static;
+  }
 }
 
 .doc-nav h2 {
@@ -86,13 +92,9 @@ body {
   margin-bottom: var(--ui-space-4);
 }
 
-.doc-section > header .lead {
-  max-width: 68ch;
-}
-
 .doc-section p,
 .doc-section > .doc-note {
-  max-width: 68ch;
+  max-width: var(--ui-measure);
 }
 
 .doc-note {
@@ -192,7 +194,7 @@ body {
 .doc-swatches {
   display: grid;
   gap: var(--ui-space-2);
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
 }
 
 .doc-swatch {
@@ -273,7 +275,7 @@ body {
 .doc-icons {
   display: grid;
   gap: var(--ui-space-2);
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
 }
 
 .doc-icon {
@@ -295,10 +297,74 @@ body {
   color: var(--ui-fg);
 }
 
+/* ── the layers figure: five boxes, weakest first; under its width it scrolls in its frame ── */
+
+.doc-layers-frame {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(9rem, 1fr) 2rem) minmax(9rem, 1fr);
+  overflow-x: auto;
+}
+
+.doc-layers-box {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  color: var(--ui-fg-muted);
+  display: flex;
+  flex-direction: column;
+  font-size: var(--ui-text-md);
+  gap: var(--ui-space-1);
+  padding: var(--ui-space-3);
+}
+
+.doc-layers-file {
+  font-family: var(--ui-font-mono);
+}
+
+.doc-layers-name {
+  color: var(--ui-fg);
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-text-lg);
+  font-weight: var(--ui-weight-bold);
+}
+
+.doc-layers-page {
+  background: var(--ui-accent);
+  border-color: var(--ui-accent);
+  color: var(--ui-accent-fg);
+}
+
+.doc-layers-page .doc-layers-name {
+  color: var(--ui-accent-fg);
+}
+
+.doc-layers-arrow {
+  align-self: center;
+  height: 0.5rem;
+  overflow: visible;
+  width: 100%;
+}
+
+.doc-layers-arrow > path {
+  marker-end: url(#doc-layers-head);
+  stroke: var(--ui-fg-muted);
+  stroke-width: 1.5;
+}
+
+.doc-layers-arrow marker path {
+  fill: var(--ui-fg-muted);
+}
+
 /* ── the class table reads better tight ── */
 
 .doc-section [data-table] {
   margin-top: var(--ui-space-3);
+}
+
+/* a class table wider than a phone scrolls in place, never the page */
+.doc-section > [data-table] {
+  display: block;
+  overflow-x: auto;
 }
 
 .doc-section [data-table] td code,

@@ -68,19 +68,10 @@ test("docs.css — the shared docs shell — is additive: its own layer, ui's to
   expect(own.filter((c) => !shell.includes(`.${c}`))).toEqual([]);
 });
 
-test("figures: every <figure class=figure> on the docs page shows a rendered board from its canvas source", async () => {
-  const shown = all(pages[1], /<figure class="figure">([\s\S]*?)<\/figure>/g).flatMap((f) => {
-    const m = f.match(/^\s*<img class="figure-light" src="figures\/([a-z0-9-]+)\.png" alt="[^"]+" \/>\s*<img class="figure-dark" src="figures\/\1-dark\.png" alt="" aria-hidden="true" loading="lazy" \/>/);
-    expect(f).toMatch(/<figcaption>[\s\S]*?Source: Claude Design canvas <a href="https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+">ui figures<\/a>, board [A-Z][A-Za-z]+\.<\/figcaption>/);
-    return [`${m![1]}.png`, `${m![1]}-dark.png`];
-  });
-  const pngs = readdirSync(`${root}/docs/figures`).filter((f) => f.endsWith(".png")).sort();
-  expect(shown.sort()).toEqual(pngs);
-  const shoots = all(await read("docs/figures/export.sh"), /^shoot (.+)$/gm);
-  const boards = Object.keys(JSON.parse(await read("docs/figures/project/canvas.json")).boards);
-  await Promise.all(boards.map((b) => read(`docs/figures/project/${b}`)));
-  expect(shoots.map((s) => s.replace(/ ([a-z0-9-]+)\.png \1-dark\.png$/, "")).sort()).toEqual(boards.sort());
-  expect(shoots.flatMap((s) => s.split(" ").slice(1)).sort()).toEqual(pngs);
+test("figures are drawn in the page: no image figure, nothing under docs/figures/", () => {
+  const figures = all(pages[1], /<figure class="figure[^"]*">([\s\S]*?)<\/figure>/g);
+  expect([figures.length > 0, figures.filter((f) => /<img\b/.test(f))]).toEqual([true, []]);
+  expect(readdirSync(`${root}/docs`)).not.toContain("figures");
 });
 
 const serve = async (args: string[], env: Record<string, string> = {}) => {
@@ -104,7 +95,7 @@ test("serve.py: / redirects to the docs over keep-alive, files carry charset and
     let raw = "";
     const closed = Promise.withResolvers();
     const idle = await Bun.connect({ hostname, port: +port, socket: { data: (_, d) => void (raw += d), close: closed.resolve } });
-    for (const [path, type] of [["/ui.css", "text/css; charset=utf-8"], ["/docs/", "text/html; charset=utf-8"], ["/docs/docs.js", "text/javascript; charset=utf-8"], ["/docs/theme.js", "text/javascript; charset=utf-8"], ["/icons/sprite.svg", "image/svg+xml"], ["/README.md", "text/markdown; charset=utf-8"], ["/docs/figures/project/canvas.json", "application/json; charset=utf-8"]]) {
+    for (const [path, type] of [["/ui.css", "text/css; charset=utf-8"], ["/docs/", "text/html; charset=utf-8"], ["/docs/docs.js", "text/javascript; charset=utf-8"], ["/docs/theme.js", "text/javascript; charset=utf-8"], ["/icons/sprite.svg", "image/svg+xml"], ["/README.md", "text/markdown; charset=utf-8"], ["/package.json", "application/json; charset=utf-8"]]) {
       const res = await fetch(origin + path);
       expect([res.status, res.headers.get("content-type"), res.headers.get("cache-control")]).toEqual([200, type, "no-store"]);
       expect(await res.text()).toBe(await read(path.slice(1).replace(/\/$/, "/index.html")));
