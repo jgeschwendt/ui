@@ -205,7 +205,7 @@ body {
 
 .doc-swatch i {
   display: block;
-  height: 40px;
+  height: 2.875rem;
 }
 
 .doc-swatch span {
@@ -253,11 +253,11 @@ body {
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-sm);
   display: inline-block;
-  height: 18px;
+  height: 1.25rem;
   margin-right: var(--ui-space-2);
   overflow: hidden;
   vertical-align: -4px;
-  width: 30px;
+  width: 2.125rem;
 }
 
 .doc-tokref-chip i {
@@ -286,14 +286,14 @@ body {
   display: flex;
   flex-direction: column;
   font-family: var(--ui-font-mono);
-  font-size: 10px;
+  font-size: var(--ui-text-xs);
   gap: 6px;
   padding: 10px 4px;
   text-align: center;
 }
 
 .doc-icon .icon {
-  --ui-icon-size: 22px;
+  --ui-icon-size: 1.5rem;
   color: var(--ui-fg);
 }
 
@@ -360,13 +360,6 @@ body {
 .doc-section [data-table] {
   margin-top: var(--ui-space-3);
 }
-
-/* a class table wider than a phone scrolls in place, never the page */
-.doc-section > [data-table] {
-  display: block;
-  overflow-x: auto;
-}
-
 .doc-section [data-table] td code,
 .doc-section [data-table] th code {
   white-space: nowrap;
