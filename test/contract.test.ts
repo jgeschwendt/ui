@@ -68,9 +68,9 @@ test("docs.css — the shared docs shell — is additive: its own layer, ui's to
   expect(own.filter((c) => !shell.includes(`.${c}`))).toEqual([]);
 });
 
-test("figures are drawn in the page: no image figure, nothing under docs/figures/", () => {
+test("figures are drawn in the page: no image figure, no image rule in docs.css, nothing under docs/figures/", () => {
   const figures = all(pages[1], /<figure class="figure[^"]*">([\s\S]*?)<\/figure>/g);
-  expect([figures.length > 0, figures.filter((f) => /<img\b/.test(f))]).toEqual([true, []]);
+  expect([figures.length > 0, figures.filter((f) => /<img\b/.test(f)), preludes(docs).match(/\bimg\b/)]).toEqual([true, [], null]);
   expect(readdirSync(`${root}/docs`)).not.toContain("figures");
 });
 
