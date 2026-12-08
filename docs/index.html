@@ -192,6 +192,7 @@
   </figure>
 
   <h3 class="doc-h3">Groups</h3>
+  <div class="table-wrap">
   <table data-table>
     <thead><tr><th>group</th><th>tokens</th><th>light → dark</th></tr></thead>
     <tbody>
@@ -237,6 +238,7 @@
       </tr>
     </tbody>
   </table>
+  </div>
 
   <h3 class="doc-h3">Per-component hooks</h3>
   <p class="doc-note">Set these inline or in a wrapper rule; they are the only knobs a component
@@ -1579,7 +1581,7 @@ strip.classList.add("strip-danger");</pre>
       <svg class="doc-layers-arrow" viewBox="0 0 32 8" aria-hidden="true"><path d="M0 4H32" /></svg>
       <div class="doc-layers-box doc-layers-page"><span class="doc-layers-name">⑤ your page</span><span class="doc-layers-file">unlayered</span><span>beats every layer, whatever the specificity</span></div>
     </div>
-    <figcaption>Weakest on the left: a later layer wins any tie an earlier one leaves, at any specificity; <code class="code">[hidden]</code>'s <code class="code">!important</code> runs the order backwards.</figcaption>
+    <figcaption>Weakest on the left: a later layer beats every earlier one, whatever the specificity; <code class="code">[hidden]</code>'s <code class="code">!important</code> runs the order backwards.</figcaption>
   </figure>
 </section>
 
