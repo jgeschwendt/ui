@@ -414,6 +414,7 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
       stops.</p>
   </header>
 
+  <div class="table-wrap">
   <table data-table>
     <thead><tr><th>rule</th><th>why</th></tr></thead>
     <tbody>
@@ -426,6 +427,7 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
       <tr><td><code class="code">prefers-reduced-motion: reduce</code> → near-zero animation and transition durations, <code class="code">scroll-behavior: auto</code></td><td>the preference is a request to stop moving, not to stop three named animations. Near-zero rather than <code class="code">none</code>, so <code class="code">transitionend</code> still fires and code awaiting one does not hang</td></tr>
     </tbody>
   </table>
+  </div>
 
   <p class="doc-note">Every element rule is wrapped in <code class="code">:where()</code>, so it carries
     <strong>specificity zero</strong>: components override it by living in a later layer, and a
