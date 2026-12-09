@@ -261,6 +261,7 @@ exports[`docs.css — the shared docs shell — is additive: its own layer, ui's
     "--ui-space-7",
     "--ui-sunken",
     "--ui-text-sm",
+    "--ui-wrap",
   ],
 }
 `;

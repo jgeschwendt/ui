@@ -25,19 +25,24 @@
     /* one prose measure for every docs page; wide for lists and steps */
     --ui-measure: 52rem;
     --ui-measure-wide: 60rem;
+    /* the content width of every gigantic.dev page, the home's included */
+    --ui-wrap: 80rem;
   }
 }
 
 @layer ui.docs {
+  /* the home's wrap with both its gutters (gigantic.dev page.css: an 80rem
+     wrap inside the 100rem shell, 1rem each), so every page's text starts and
+     stops where the home's does */
   .docs-shell {
     margin: 0 auto;
-    max-width: var(--ui-container, 100rem);
-    padding: 1.5rem 1.25rem 5rem;
+    max-width: calc(var(--ui-wrap) + 2rem);
+    padding: 1.5rem 2rem 5rem;
   }
 
   @media (max-width: 640px) {
     .docs-shell {
-      padding: var(--ui-space-4) var(--ui-space-4) var(--ui-space-7);
+      padding-block: var(--ui-space-4) var(--ui-space-7);
     }
   }
 
