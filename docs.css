@@ -46,6 +46,12 @@
     }
   }
 
+  /* a path, flag or id in running text breaks where it must, so it never
+     widens a phone's page; a block of code scrolls in its own pre */
+  .docs-shell :not(pre) > code {
+    overflow-wrap: anywhere;
+  }
+
   .docs-flavor {
     color: var(--ui-fg-faint);
     font-size: 0.9375rem;
