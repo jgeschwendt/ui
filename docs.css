@@ -31,13 +31,14 @@
 }
 
 @layer ui.docs {
-  /* the home's wrap with both its gutters (gigantic.dev page.css: an 80rem
-     wrap inside the 100rem shell, 1rem each), so every page's text starts and
-     stops where the home's does */
+  /* the home's 100rem shell (gigantic.dev page.css), its padding the 80rem
+     wrap inside with both 1rem gutters, so every page's text starts and stops
+     where the home's does; a padding percentage is the containing block's
+     width, so min() reads the shell's own */
   .docs-shell {
     margin: 0 auto;
-    max-width: calc(var(--ui-wrap) + 2rem);
-    padding: 1.5rem 2rem 5rem;
+    max-width: var(--ui-container, 100rem);
+    padding: 1.5rem max(2rem, (min(100%, var(--ui-container, 100rem)) - var(--ui-wrap)) / 2 + 1rem) 5rem;
   }
 
   @media (max-width: 640px) {
