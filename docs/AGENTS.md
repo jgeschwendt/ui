@@ -2,7 +2,7 @@
 
 ```stele
 kind: container
-purpose: "the reference page (index.html, page.css, docs.js — its token table reads ui.css live; its open section is what is unsettled), theme.js (both pages' toggle); figures drawn in the page."
+purpose: "the reference page (index.html, page.css, docs.js — its token table reads ui.css live; its open section is what is unsettled); its theme toggle is ../theme.js; figures drawn in the page."
 ```
 
 <!-- @stele --><!-- @end -->

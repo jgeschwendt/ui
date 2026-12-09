@@ -51,6 +51,8 @@ test("the sprite, the standalone glyphs and each page's inlined copy are one set
     files.map((f, i) => f.trim().replace(/^<svg xmlns="[^"]*"/, `<symbol id="ph-${names[i]}"`).replace(/<\/svg>$/, "</symbol>")).sort(),
   );
   expect(pages[1]).toContain(`A ${names.length}-glyph `);
+  // theme.js draws its toggle from its own inline copy of three of them.
+  expect(all(await read("theme.js"), /"(M[^"]+)"/g)).toEqual(["sun", "circle-half", "moon"].map((n) => files[names.indexOf(n)].match(/ d="([^"]+)"/)![1]));
   for (const page of pages) {
     expect(symbols(page)).toEqual(sprite);
     expect(all(page, /href="#ph-([^"]*)"/g).filter((n) => !names.includes(n))).toEqual([]);
@@ -67,6 +69,9 @@ test("docs.css — the shared docs shell — is additive: its own layer, ui's to
   expect({ classes: own, tokens: set(docs, /(--ui-[a-z0-9-]+)/g) }).toMatchSnapshot();
   const shell = pages[1].split('id="docs-shell"')[1].split("</section>")[0];
   expect(own.filter((c) => !shell.includes(`.${c}`))).toEqual([]);
+  // Bare inline code in the shell is .code, declaration for declaration.
+  const body = (sheet: string, selector: string) => sheet.split(`${selector} {`)[1].split("}")[0].replace(/\s+/g, " ");
+  expect(body(docs, ".docs-shell :not(pre) > code:not([class])")).toBe(body(css, "\n  .code"));
 });
 
 test("figures are drawn in the page: no image figure, no image rule in docs.css, nothing under docs/figures/", () => {
@@ -96,7 +101,7 @@ test("serve.py: / redirects to the docs over keep-alive, files carry charset and
     let raw = "";
     const closed = Promise.withResolvers();
     const idle = await Bun.connect({ hostname, port: +port, socket: { data: (_, d) => void (raw += d), close: closed.resolve } });
-    for (const [path, type] of [["/ui.css", "text/css; charset=utf-8"], ["/docs/", "text/html; charset=utf-8"], ["/docs/docs.js", "text/javascript; charset=utf-8"], ["/docs/theme.js", "text/javascript; charset=utf-8"], ["/icons/sprite.svg", "image/svg+xml"], ["/README.md", "text/markdown; charset=utf-8"], ["/package.json", "application/json; charset=utf-8"]]) {
+    for (const [path, type] of [["/ui.css", "text/css; charset=utf-8"], ["/docs/", "text/html; charset=utf-8"], ["/docs/docs.js", "text/javascript; charset=utf-8"], ["/theme.js", "text/javascript; charset=utf-8"], ["/icons/sprite.svg", "image/svg+xml"], ["/README.md", "text/markdown; charset=utf-8"], ["/package.json", "application/json; charset=utf-8"]]) {
       const res = await fetch(origin + path);
       expect([res.status, res.headers.get("content-type"), res.headers.get("cache-control")]).toEqual([200, type, "no-store"]);
       expect(await res.text()).toBe(await read(path.slice(1).replace(/\/$/, "/index.html")));

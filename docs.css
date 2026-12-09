@@ -3,9 +3,10 @@
    section rhythm and the prose furniture every gigantic.dev docs page carries;
    nothing page-specific (a page's grids and lanes stay in its own CSS).
 
-   Load after ui.css, before the page's stylesheet:
+   Load after ui.css, before the page's stylesheet, with the theme toggle:
      <link rel="stylesheet" href="https://gigantic.dev/ui/ui.css" />
      <link rel="stylesheet" href="https://gigantic.dev/ui/docs.css" />
+     <script src="https://gigantic.dev/ui/theme.js"></script>
 
    Tokens join ui.tokens; rules sit in ui.docs, a layer after ui.components, so
    the shell outranks [data-container] and the components, and any unlayered
@@ -51,6 +52,18 @@
      widens a phone's page; a block of code scrolls in its own pre */
   .docs-shell :not(pre) > code {
     overflow-wrap: anywhere;
+  }
+
+  /* bare inline code is ui.css's .code, declaration for declaration, so prose
+     writes <code> and no class; a code that carries a class keeps that
+     class's look */
+  .docs-shell :not(pre) > code:not([class]) {
+    background: var(--ui-sunken);
+    border: 1px solid var(--ui-border);
+    border-radius: 4px;
+    font-family: var(--ui-font-mono);
+    font-size: 0.9em;
+    padding: 1px 5px;
   }
 
   .docs-flavor {

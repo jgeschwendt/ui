@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../ui.css" />
 <link rel="stylesheet" href="../docs.css" />
 <link rel="stylesheet" href="page.css" />
-<script src="theme.js"></script>
+<script src="../theme.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23476349'/%3E%3Cpath d='M4 11.5 L8 4.5 L12 11.5' stroke='white' fill='none' stroke-width='1.6'/%3E%3C/svg%3E" />
 </head>
 <body data-page="docs">
@@ -52,18 +52,6 @@
     <a class="pill is-active" href="./" aria-current="page">docs</a>
     <a class="pill" href="../demo/">kitchen sink</a>
   </nav>
-  <span class="spacer"></span>
-  <div class="segmented" role="group" aria-label="theme">
-    <button type="button" data-theme-set="light" aria-pressed="false" title="light">
-      <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-sun" /></svg>light
-    </button>
-    <button type="button" data-theme-set="auto" aria-pressed="true" title="follow the system">
-      <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-circle-half" /></svg>auto
-    </button>
-    <button type="button" data-theme-set="dark" aria-pressed="false" title="dark">
-      <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-moon" /></svg>dark
-    </button>
-  </div>
 </header>
 
 <div class="strip strip-accent">
@@ -124,36 +112,36 @@
     <h2 class="h1">Use</h2>
     <!-- ※ whole-library -->
     <p class="lead">A semantic component stylesheet in the spirit of DaisyUI, but pure CSS on custom
-      properties. <code class="code">ui.css</code> is the whole library: no build step, no framework
+      properties. <code>ui.css</code> is the whole library: no build step, no framework
       dependency, no network requests.</p>
   </header>
 
   <pre class="readout">&lt;html class="ui"&gt;
   &lt;link rel="stylesheet" href="https://gigantic.dev/ui/ui.css" /&gt;</pre>
 
-  <p class="doc-note"><code class="code">.ui</code> is the opt-in base layer: page background, ink,
-    font stack, <code class="code">box-sizing</code>, focus ring and the reset. Omit it and only the
-    classes and attributes you use are styled, and <code class="code">[hidden]</code> — safe in a page
-    that already has opinions. Put it on <code class="code">&lt;body&gt;</code>, not <code class="code">&lt;html&gt;</code>,
-    when anything reads <code class="code">body</code>'s background:
+  <p class="doc-note"><code>.ui</code> is the opt-in base layer: page background, ink,
+    font stack, <code>box-sizing</code>, focus ring and the reset. Omit it and only the
+    classes and attributes you use are styled, and <code>[hidden]</code> — safe in a page
+    that already has opinions. Put it on <code>&lt;body&gt;</code>, not <code>&lt;html&gt;</code>,
+    when anything reads <code>body</code>'s background:
     <a class="link" href="#theming">two rules that bite</a>.</p>
 
-  <p class="doc-note"><strong>State is <code class="code">.is-*</code> or an ARIA attribute, never
-    both for the same fact.</strong> The classes: <code class="code">.is-active</code>,
-    <code class="code">.is-busy</code>, <code class="code">.is-collapsed</code>,
-    <code class="code">.is-current</code>, <code class="code">.is-down</code>,
-    <code class="code">.is-muted</code>, <code class="code">.is-on</code>,
-    <code class="code">.is-paused</code> and <code class="code">.is-warned</code>; the attributes,
-    where one exists: <code class="code">[aria-pressed]</code>,
-    <code class="code">[aria-current]</code>, <code class="code">[aria-disabled]</code>,
-    <code class="code">[aria-invalid]</code> and <code class="code">:disabled</code>.</p>
+  <p class="doc-note"><strong>State is <code>.is-*</code> or an ARIA attribute, never
+    both for the same fact.</strong> The classes: <code>.is-active</code>,
+    <code>.is-busy</code>, <code>.is-collapsed</code>,
+    <code>.is-current</code>, <code>.is-down</code>,
+    <code>.is-muted</code>, <code>.is-on</code>,
+    <code>.is-paused</code> and <code>.is-warned</code>; the attributes,
+    where one exists: <code>[aria-pressed]</code>,
+    <code>[aria-current]</code>, <code>[aria-disabled]</code>,
+    <code>[aria-invalid]</code> and <code>:disabled</code>.</p>
 
-  <p class="doc-note">Layout and type sit in <code class="code">ui.css</code>'s base layer, every
-    other family in its components layer under a <code class="code">/* ── name ── */</code>
+  <p class="doc-note">Layout and type sit in <code>ui.css</code>'s base layer, every
+    other family in its components layer under a <code>/* ── name ── */</code>
     banner.</p>
 
-  <p class="doc-note">MIT — <code class="code">LICENSE</code>; the vendored Phosphor glyphs carry
-    their own in <code class="code">icons/LICENSE</code>.</p>
+  <p class="doc-note">MIT — <code>LICENSE</code>; the vendored Phosphor glyphs carry
+    their own in <code>icons/LICENSE</code>.</p>
 </section>
 
 <section class="doc-section" id="tokens" data-component="tokens">
@@ -161,7 +149,7 @@
     <p class="eyebrow">foundation</p>
     <h2 class="h1">Tokens</h2>
     <p class="lead">Every colour, size and duration is a custom property on
-      <code class="code">:root</code>, and nothing else is configuration: retinting means
+      <code>:root</code>, and nothing else is configuration: retinting means
       overriding tokens, never rules.</p>
   </header>
 
@@ -196,42 +184,42 @@
     <tbody>
       <tr>
         <td class="table-mono">surfaces</td>
-        <td><code class="code">--ui-bg</code> <code class="code">--ui-surface</code> <code class="code">--ui-surface-raised</code> <code class="code">--ui-sunken</code> <code class="code">--ui-border</code> <code class="code">--ui-border-strong</code></td>
-        <td><code class="code">#ffffff</code> → <code class="code">#08090a</code></td>
+        <td><code>--ui-bg</code> <code>--ui-surface</code> <code>--ui-surface-raised</code> <code>--ui-sunken</code> <code>--ui-border</code> <code>--ui-border-strong</code></td>
+        <td><code>#ffffff</code> → <code>#08090a</code></td>
       </tr>
       <tr>
         <td class="table-mono">ink</td>
-        <td><code class="code">--ui-fg</code> <code class="code">--ui-fg-muted</code> <code class="code">--ui-fg-faint</code> <code class="code">--ui-fg-inverse</code></td>
-        <td><code class="code">#141c15</code> → <code class="code">#ece7db</code></td>
+        <td><code>--ui-fg</code> <code>--ui-fg-muted</code> <code>--ui-fg-faint</code> <code>--ui-fg-inverse</code></td>
+        <td><code>#141c15</code> → <code>#ece7db</code></td>
       </tr>
       <tr>
         <td class="table-mono">accent</td>
-        <td><code class="code">--ui-accent</code> <code class="code">-hover</code> <code class="code">-active</code> <code class="code">-fg</code> <code class="code">-soft</code> <code class="code">-soft-fg</code> <code class="code">-ring</code></td>
-        <td>sage <code class="code">#476349</code> → brass <code class="code">#cfa14d</code></td>
+        <td><code>--ui-accent</code> <code>-hover</code> <code>-active</code> <code>-fg</code> <code>-soft</code> <code>-soft-fg</code> <code>-ring</code></td>
+        <td>sage <code>#476349</code> → brass <code>#cfa14d</code></td>
       </tr>
       <tr>
         <td class="table-mono">status</td>
-        <td><code class="code">--ui-ok</code> <code class="code">--ui-warn</code> <code class="code">--ui-warn-ink</code> <code class="code">--ui-danger</code> <code class="code">--ui-info</code>, each but the ink with a <code class="code">-soft</code></td>
+        <td><code>--ui-ok</code> <code>--ui-warn</code> <code>--ui-warn-ink</code> <code>--ui-danger</code> <code>--ui-info</code>, each but the ink with a <code>-soft</code></td>
         <td>five hues, and only five</td>
       </tr>
       <tr>
         <td class="table-mono">type</td>
-        <td><code class="code">--ui-font-sans</code> <code class="code">--ui-font-mono</code> <code class="code">--ui-text-2xs…2xl</code> <code class="code">--ui-weight-*</code> <code class="code">--ui-leading-*</code> <code class="code">--ui-tracking-*</code></td>
+        <td><code>--ui-font-sans</code> <code>--ui-font-mono</code> <code>--ui-text-2xs…2xl</code> <code>--ui-weight-*</code> <code>--ui-leading-*</code> <code>--ui-tracking-*</code></td>
         <td>identical in both</td>
       </tr>
       <tr>
         <td class="table-mono">metrics</td>
-        <td><code class="code">--ui-space-1…7</code> (4·8·12·16·24·32·48px), <code class="code">--ui-radius-sm|md|lg|full</code></td>
+        <td><code>--ui-space-1…7</code> (4·8·12·16·24·32·48px), <code>--ui-radius-sm|md|lg|full</code></td>
         <td>identical in both</td>
       </tr>
       <tr>
         <td class="table-mono">depth</td>
-        <td><code class="code">--ui-shadow-sm|md|lg</code> <code class="code">--ui-glow</code></td>
-        <td><code class="code">--ui-glow: none</code> → a brass halo; darker shadows</td>
+        <td><code>--ui-shadow-sm|md|lg</code> <code>--ui-glow</code></td>
+        <td><code>--ui-glow: none</code> → a brass halo; darker shadows</td>
       </tr>
       <tr>
         <td class="table-mono">motion</td>
-        <td><code class="code">--ui-fast</code> (110ms) <code class="code">--ui-slow</code> (240ms) <code class="code">--ui-ease</code></td>
+        <td><code>--ui-fast</code> (110ms) <code>--ui-slow</code> (240ms) <code>--ui-ease</code></td>
         <td>identical in both</td>
       </tr>
     </tbody>
@@ -244,12 +232,12 @@
   <table data-table>
     <thead><tr><th>property</th><th>read by</th><th>default</th></tr></thead>
     <tbody>
-      <tr data-token="--ui-container"><td class="table-mono">--ui-container</td><td><code class="code">[data-container]</code> max width</td><td class="table-num">100rem</td></tr>
-      <tr data-token="--ui-grid-min"><td class="table-mono">--ui-grid-min</td><td><code class="code">[data-grid]</code> column floor</td><td class="table-num">280px</td></tr>
-      <tr data-token="--ui-icon-size"><td class="table-mono">--ui-icon-size</td><td><code class="code">.icon</code></td><td class="table-num">1.15em</td></tr>
-      <tr data-token="--ui-meter-value"><td class="table-mono">--ui-meter-value</td><td><code class="code">.meter</code> fill</td><td class="table-num">0%</td></tr>
-      <tr data-token="--ui-orb-size"><td class="table-mono">--ui-orb-size</td><td><code class="code">.orb</code></td><td class="table-num">34px</td></tr>
-      <tr data-token="--ui-panel-accent"><td class="table-mono">--ui-panel-accent</td><td><code class="code">.panel</code> head rail and name</td><td class="table-num">unset: no rail, --ui-fg name</td></tr>
+      <tr data-token="--ui-container"><td class="table-mono">--ui-container</td><td><code>[data-container]</code> max width</td><td class="table-num">100rem</td></tr>
+      <tr data-token="--ui-grid-min"><td class="table-mono">--ui-grid-min</td><td><code>[data-grid]</code> column floor</td><td class="table-num">280px</td></tr>
+      <tr data-token="--ui-icon-size"><td class="table-mono">--ui-icon-size</td><td><code>.icon</code></td><td class="table-num">1.15em</td></tr>
+      <tr data-token="--ui-meter-value"><td class="table-mono">--ui-meter-value</td><td><code>.meter</code> fill</td><td class="table-num">0%</td></tr>
+      <tr data-token="--ui-orb-size"><td class="table-mono">--ui-orb-size</td><td><code>.orb</code></td><td class="table-num">34px</td></tr>
+      <tr data-token="--ui-panel-accent"><td class="table-mono">--ui-panel-accent</td><td><code>.panel</code> head rail and name</td><td class="table-num">unset: no rail, --ui-fg name</td></tr>
     </tbody>
   </table>
 </section>
@@ -258,19 +246,19 @@
   <header class="stack">
     <p class="eyebrow">foundation</p>
     <h2 class="h1">Token reference</h2>
-    <p class="lead">Every <code class="code">--ui-*</code> token declared on
-      <code class="code">:root</code>, light beside dark, parsed at load from the
-      <code class="code">ui.css</code> this page wears, so it cannot drift.</p>
+    <p class="lead">Every <code>--ui-*</code> token declared on
+      <code>:root</code>, light beside dark, parsed at load from the
+      <code>ui.css</code> this page wears, so it cannot drift.</p>
   </header>
 
   <p class="doc-note">Swatches are painted from the parsed literal, not through
-    <code class="code">var()</code>: the light column stays light in dark. A dim dark cell is a
+    <code>var()</code>: the light column stays light in dark. A dim dark cell is a
     token the dark blocks never reassign — the light value <em>is</em> the dark value.</p>
 
   <div class="doc-tokref" data-token-reference>
     <table data-table>
       <thead><tr><th>token</th><th>light</th><th>dark</th></tr></thead>
-      <tbody><tr><td colspan="3">reading <code class="code">ui.css</code>…</td></tr></tbody>
+      <tbody><tr><td colspan="3">reading <code>ui.css</code>…</td></tr></tbody>
     </table>
   </div>
   <p class="doc-note" id="token-reference-count"></p>
@@ -294,24 +282,40 @@
   </table>
 
   <!-- ※ theming-contract -->
-  <p class="doc-note"><code class="code">data-theme="light"</code> needs no block of its own: it
-    switches the dark media block off, and bare <code class="code">:root</code> is light. A token
+  <p class="doc-note"><code>data-theme="light"</code> needs no block of its own: it
+    switches the dark media block off, and bare <code>:root</code> is light. A token
     defined only inside a dark block is undefined for a light viewer. The appbar's toggle is the
     whole contract — three buttons writing or removing one attribute:</p>
   <pre class="readout">document.documentElement.dataset.theme = "dark";   <span class="readout-key">// explicit</span>
 document.documentElement.removeAttribute("data-theme");  <span class="readout-key">// back to the system</span></pre>
 
-  <p class="doc-note"><code class="code">color-scheme</code> is set alongside, so native form
-    controls, scrollbars and <code class="code">Highlight</code> follow.</p>
+  <h3 class="doc-h3" id="theme-js">theme.js</h3>
+  <p class="doc-note">That toggle ships beside the stylesheet. One tag in
+    <code>&lt;head&gt;</code>, no <code>defer</code>, so a stored theme is on
+    <code>&lt;html&gt;</code> before first paint:</p>
+  <pre class="readout">&lt;script src="https://gigantic.dev/ui/theme.js"&gt;&lt;/script&gt;</pre>
+  <p class="doc-note">Once the page is parsed it draws the light / auto / dark
+    <a class="link" href="#toggle">segmented</a> control last in <code>.appbar</code>, after a
+    <code>.spacer</code> of its own when the bar has none, its three glyphs inline — no markup, no
+    sprite symbol and no script in the page. A bar that already holds a
+    <code>[data-theme-set]</code> button keeps its own and gets no second; a page without an
+    <code>.appbar</code> gets none. Clicks are delegated, so any
+    <code>data-theme-set="light|auto|dark"</code> button anywhere works and has its
+    <code>aria-pressed</code> kept. The choice is stored under the
+    <code>localStorage</code> key <code>ui-theme</code>, shared by every page on the origin;
+    blocked storage costs only persistence.</p>
+
+  <p class="doc-note"><code>color-scheme</code> is set alongside, so native form
+    controls, scrollbars and <code>Highlight</code> follow.</p>
 
   <h3 class="doc-h3">Retheming</h3>
-  <p class="doc-note">The accent is the seven <code class="code">--ui-accent*</code>
-    tokens; set each theme you retint. <code class="code">--ui-ok</code> and
-    <code class="code">--ui-ok-soft</code> match light's sage by value, not by reference, and dark's
-    <code class="code">--ui-glow</code> is brass — restate them if they should follow the new accent.
-    Declare the overrides in <code class="code">ui.tokens</code> (<code class="code">components.ui.tokens</code>
-    under the Tailwind import), after <code class="code">ui.css</code>: an unlayered
-    <code class="code">:root</code>, or a layer ordered after them, beats both theme blocks and paints
+  <p class="doc-note">The accent is the seven <code>--ui-accent*</code>
+    tokens; set each theme you retint. <code>--ui-ok</code> and
+    <code>--ui-ok-soft</code> match light's sage by value, not by reference, and dark's
+    <code>--ui-glow</code> is brass — restate them if they should follow the new accent.
+    Declare the overrides in <code>ui.tokens</code> (<code>components.ui.tokens</code>
+    under the Tailwind import), after <code>ui.css</code>: an unlayered
+    <code>:root</code>, or a layer ordered after them, beats both theme blocks and paints
     the light values into dark.</p>
   <pre class="readout">@layer ui.tokens {
   :root { --ui-accent: #7c3aed; --ui-accent-soft: #f1eafe; /* …the other five */ }
@@ -320,9 +324,9 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
 }</pre>
 
   <h3 class="doc-h3">Bring your own hues, in our shape</h3>
-  <p class="doc-note">Five semantic hues are the whole vocabulary, on purpose: once <code class="code">--ui-danger</code> means "series 4", nothing on the page can
+  <p class="doc-note">Five semantic hues are the whole vocabulary, on purpose: once <code>--ui-danger</code> means "series 4", nothing on the page can
     mean <em>danger</em>. Declare your own tokens under your own prefix and feed them to the
-    <code class="code">--ui-*</code> hooks.</p>
+    <code>--ui-*</code> hooks.</p>
   <figure class="doc-ex" data-example="theming-own-hues">
     <figcaption class="doc-ex-cap">three panels, three hues that are not the library's</figcaption>
     <div class="doc-ex-live" data-live>
@@ -342,55 +346,55 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
       </div>
     </div>
   </figure>
-  <p class="doc-note">Never redefine a <code class="code">--ui-*</code>
-    token to mean something non-semantic, and check your hues against <code class="code">--ui-bg</code>
+  <p class="doc-note">Never redefine a <code>--ui-*</code>
+    token to mean something non-semantic, and check your hues against <code>--ui-bg</code>
     in <em>both</em> themes — the library's contrast measurements say nothing about colours it has
     never seen.</p>
 
   <h3 class="doc-h3">Sage and brass</h3>
   <p class="doc-note">Two voices, one per theme; saturations below are HSL. <strong>Sage</strong>
     carries light mode: grey-leaning and dried-herb, hue 124 at 16% saturation, nothing like
-    emerald. <code class="code">#476349</code> is the accent and <code class="code">--ui-ok</code>
-    both; <code class="code">#eaefe9</code> is its tint. The light neutrals carry the same faint sage
+    emerald. <code>#476349</code> is the accent and <code>--ui-ok</code>
+    both; <code>#eaefe9</code> is its tint. The light neutrals carry the same faint sage
     cast, so the surfaces sit under the accent instead of arguing with it.</p>
-  <p class="doc-note"><strong>Brass</strong> carries dark mode: <code class="code">#cfa14d</code>,
+  <p class="doc-note"><strong>Brass</strong> carries dark mode: <code>#cfa14d</code>,
     the accent and nothing else. A warning indistinguishable from the accent cannot warn, so warn is
-    <strong>orange</strong>: <code class="code">#f5893a</code> in dark, <code class="code">#c86a17</code>
+    <strong>orange</strong>: <code>#f5893a</code> in dark, <code>#c86a17</code>
     in light. Hue 25–28 against brass's 39, dark's at 90% saturation against brass's 58, and far enough from
-    danger's red (hue 4 dark, 358 light) to stay its own signal. Dark <code class="code">--ui-ok</code> is the sage lifted
-    to <code class="code">#8fae94</code> and luminance-matched to brass (8.2 vs 8.4 on
-    <code class="code">--ui-bg</code>), so green and gold never fight for the eye.</p>
+    danger's red (hue 4 dark, 358 light) to stay its own signal. Dark <code>--ui-ok</code> is the sage lifted
+    to <code>#8fae94</code> and luminance-matched to brass (8.2 vs 8.4 on
+    <code>--ui-bg</code>), so green and gold never fight for the eye.</p>
   <p class="doc-note">Measured: sage on white 6.7:1, on its own tint 5.7:1, white-on-sage 6.7:1;
-    brass on <code class="code">--ui-bg</code> 8.4:1, <code class="code">#ddb56b</code> (hover, and
+    brass on <code>--ui-bg</code> 8.4:1, <code>#ddb56b</code> (hover, and
     the ink for soft-tinted pills) 10.3:1, ink-on-brass 8.0:1. Every accent pairing clears AA.</p>
-  <p class="doc-note">Light-mode <code class="code">#c86a17</code> reads 3.8:1 on white (3.4:1 on its
-    tint, 3.7:1 on <code class="code">--ui-surface</code>, 3.4:1 on <code class="code">--ui-sunken</code>)
+  <p class="doc-note">Light-mode <code>#c86a17</code> reads 3.8:1 on white (3.4:1 on its
+    tint, 3.7:1 on <code>--ui-surface</code>, 3.4:1 on <code>--ui-sunken</code>)
     — sound for borders, dots and meter fills, under AA for small text. Hence
-    <code class="code">--ui-warn-ink</code>: <code class="code">#9c500f</code>, the same orange
+    <code>--ui-warn-ink</code>: <code>#9c500f</code>, the same orange
     darkened, at <strong>5.9:1 on white</strong> and <strong>5.3:1 on
-    <code class="code">--ui-warn-soft</code></strong> (5.7:1 on <code class="code">--ui-surface</code>,
-    5.3:1 on <code class="code">--ui-sunken</code>). Every light-mode warn <em>text</em> colour —
-    <code class="code">.pill-warn</code>, <code class="code">.badge-warn</code>,
-    <code class="code">.chip-warn</code>'s value, <code class="code">.strip-warn</code>, and
-    <code class="code">.is-warned</code>'s row name — is drawn in the ink, while backgrounds, borders
-    and fills keep <code class="code">--ui-warn</code>. In dark mode the ink aliases back to
-    warn: <code class="code">#f5893a</code> is 8.1:1 on <code class="code">--ui-bg</code>, 7.7:1 on
-    <code class="code">--ui-surface</code>, and 6.8:1 on its own tint, so one value carries fill and
+    <code>--ui-warn-soft</code></strong> (5.7:1 on <code>--ui-surface</code>,
+    5.3:1 on <code>--ui-sunken</code>). Every light-mode warn <em>text</em> colour —
+    <code>.pill-warn</code>, <code>.badge-warn</code>,
+    <code>.chip-warn</code>'s value, <code>.strip-warn</code>, and
+    <code>.is-warned</code>'s row name — is drawn in the ink, while backgrounds, borders
+    and fills keep <code>--ui-warn</code>. In dark mode the ink aliases back to
+    warn: <code>#f5893a</code> is 8.1:1 on <code>--ui-bg</code>, 7.7:1 on
+    <code>--ui-surface</code>, and 6.8:1 on its own tint, so one value carries fill and
     sentence both.</p>
 
   <h3 class="doc-h3">Two rules that bite</h3>
-  <p class="doc-note"><strong>On <code class="code">&lt;html&gt;</code>, <code class="code">&lt;body&gt;</code>
+  <p class="doc-note"><strong>On <code>&lt;html&gt;</code>, <code>&lt;body&gt;</code>
     stays transparent.</strong> CSS propagates the root's background to the canvas, which
-    paints the viewport correctly, but <code class="code">body</code>'s computed background stays
-    <code class="code">rgba(0, 0, 0, 0)</code> (<code class="code">html</code> still reports
-    <code class="code">--ui-bg</code>; only where it paints moves). Anything reading <code class="code">body</code>'s
+    paints the viewport correctly, but <code>body</code>'s computed background stays
+    <code>rgba(0, 0, 0, 0)</code> (<code>html</code> still reports
+    <code>--ui-bg</code>; only where it paints moves). Anything reading <code>body</code>'s
     background — a nested scroll container, a screenshot tool, an embedded widget — sees nothing. Put
-    <code class="code">.ui</code> on <code class="code">&lt;body&gt;</code> instead, or set
-    <code class="code">body { background: var(--ui-bg); }</code> alongside it.</p>
-  <p class="doc-note"><strong><code class="code">[hidden]</code> is guarded in the base layer</strong>
-    — <code class="code">:where([hidden]:not([hidden="until-found"])) { display: none !important; }</code>
-    — because components set <code class="code">display</code> and a component class beats the UA's
-    rule. Without it, <code class="code">el.hidden = true</code> silently does nothing on a
+    <code>.ui</code> on <code>&lt;body&gt;</code> instead, or set
+    <code>body { background: var(--ui-bg); }</code> alongside it.</p>
+  <p class="doc-note"><strong><code>[hidden]</code> is guarded in the base layer</strong>
+    — <code>:where([hidden]:not([hidden="until-found"])) { display: none !important; }</code>
+    — because components set <code>display</code> and a component class beats the UA's
+    rule. Without it, <code>el.hidden = true</code> silently does nothing on a
     pill, a panel or a strip.</p>
 </section>
 
@@ -398,7 +402,7 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
   <header class="stack">
     <p class="eyebrow">foundation</p>
     <h2 class="h1">The reset</h2>
-    <p class="lead"><code class="code">.ui</code> carries a small modern reset — the Andy Bell / Josh
+    <p class="lead"><code>.ui</code> carries a small modern reset — the Andy Bell / Josh
       Comeau line, adapted. It corrects the UA where the UA is wrong for a layout engine, and
       stops.</p>
   </header>
@@ -407,31 +411,31 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
   <table data-table>
     <thead><tr><th>rule</th><th>why</th></tr></thead>
     <tbody>
-      <tr><td><code class="code">margin: 0</code> on <code class="code">blockquote</code>, <code class="code">body</code> (under <code class="code">.ui</code> or carrying it), <code class="code">dd</code>, <code class="code">dl</code>, <code class="code">figure</code>, <code class="code">h1</code>–<code class="code">h6</code>, <code class="code">p</code>, <code class="code">pre</code></td><td>UA margins are a document engine's rhythm; here spacing belongs to <code class="code">.stack</code>, <code class="code">.row</code>, <code class="code">[data-grid]</code> and the components' own padding</td></tr>
-      <tr><td><code class="code">list-style: none; padding-left: 0</code> on <code class="code">ol[role="list"]</code>, <code class="code">ul[role="list"]</code></td><td>lists opt <strong>out</strong> by saying so</td></tr>
-      <tr><td><code class="code">display: block; max-width: 100%</code> on <code class="code">canvas</code>, <code class="code">img</code>, <code class="code">picture</code>, <code class="code">svg</code>, <code class="code">video</code></td><td>replaced elements are boxes, not letters — no baseline gap, no overflow</td></tr>
-      <tr><td><code class="code">font: inherit</code> on <code class="code">button</code>, <code class="code">input</code>, <code class="code">select</code>, <code class="code">textarea</code></td><td>controls opt out of inheritance for historical reasons only</td></tr>
-      <tr><td><code class="code">cursor: pointer</code> on <code class="code">button</code></td><td></td></tr>
-      <tr><td><code class="code">overflow-wrap: break-word</code> on <code class="code">h1</code>–<code class="code">h6</code>, <code class="code">p</code></td><td>a URL or a device id must not widen the page</td></tr>
-      <tr><td><code class="code">prefers-reduced-motion: reduce</code> → near-zero animation and transition durations, <code class="code">scroll-behavior: auto</code></td><td>the preference asks to stop moving, not to stop three named animations. Near-zero, not <code class="code">none</code>, so <code class="code">transitionend</code> still fires and code awaiting one does not hang</td></tr>
+      <tr><td><code>margin: 0</code> on <code>blockquote</code>, <code>body</code> (under <code>.ui</code> or carrying it), <code>dd</code>, <code>dl</code>, <code>figure</code>, <code>h1</code>–<code>h6</code>, <code>p</code>, <code>pre</code></td><td>UA margins are a document engine's rhythm; here spacing belongs to <code>.stack</code>, <code>.row</code>, <code>[data-grid]</code> and the components' own padding</td></tr>
+      <tr><td><code>list-style: none; padding-left: 0</code> on <code>ol[role="list"]</code>, <code>ul[role="list"]</code></td><td>lists opt <strong>out</strong> by saying so</td></tr>
+      <tr><td><code>display: block; max-width: 100%</code> on <code>canvas</code>, <code>img</code>, <code>picture</code>, <code>svg</code>, <code>video</code></td><td>replaced elements are boxes, not letters — no baseline gap, no overflow</td></tr>
+      <tr><td><code>font: inherit</code> on <code>button</code>, <code>input</code>, <code>select</code>, <code>textarea</code></td><td>controls opt out of inheritance for historical reasons only</td></tr>
+      <tr><td><code>cursor: pointer</code> on <code>button</code></td><td></td></tr>
+      <tr><td><code>overflow-wrap: break-word</code> on <code>h1</code>–<code>h6</code>, <code>p</code></td><td>a URL or a device id must not widen the page</td></tr>
+      <tr><td><code>prefers-reduced-motion: reduce</code> → near-zero animation and transition durations, <code>scroll-behavior: auto</code></td><td>the preference asks to stop moving, not to stop three named animations. Near-zero, not <code>none</code>, so <code>transitionend</code> still fires and code awaiting one does not hang</td></tr>
     </tbody>
   </table>
   </div>
 
-  <p class="doc-note">Every element rule is wrapped in <code class="code">:where()</code>, so it carries
+  <p class="doc-note">Every element rule is wrapped in <code>:where()</code>, so it carries
     <strong>specificity zero</strong>: components override it from a later layer, a consumer
     with any selector. Two consequences:</p>
   <ul class="claims" role="list">
     <li><strong>A component must own its own leading if it sizes off it.</strong>
-      <code class="code">font: inherit</code> hands a control the body's
-      <code class="code">line-height</code>, not the UA's <code class="code">normal</code> — so
-      <code class="code">.btn</code>, <code class="code">.segmented &gt; button</code>,
-      <code class="code">.input</code>, <code class="code">.select</code> and
-      <code class="code">.textarea</code> each declare a <code class="code">line-height</code>. A new
+      <code>font: inherit</code> hands a control the body's
+      <code>line-height</code>, not the UA's <code>normal</code> — so
+      <code>.btn</code>, <code>.segmented &gt; button</code>,
+      <code>.input</code>, <code>.select</code> and
+      <code>.textarea</code> each declare a <code>line-height</code>. A new
       control that does not is about four pixels taller than its neighbours.</li>
-    <li><strong>A percentage <code class="code">max-width</code> contributes nothing to a flex parent's
-      max-content width.</strong> An inline sparkline <code class="code">&lt;canvas&gt;</code> with a
-      fixed pixel width inside a content-sized flex row needs <code class="code">max-width: none</code>
+    <li><strong>A percentage <code>max-width</code> contributes nothing to a flex parent's
+      max-content width.</strong> An inline sparkline <code>&lt;canvas&gt;</code> with a
+      fixed pixel width inside a content-sized flex row needs <code>max-width: none</code>
       back, or the row sizes short.</li>
   </ul>
 
@@ -439,17 +443,17 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
   <p class="doc-note">Tailwind's Preflight is a <em>global</em> reset for a utility-first world where
     classes dress every element. This library is semantic and opt-in, and three things follow:</p>
   <ul class="claims" role="list">
-    <li><strong>Scoped, not global.</strong> Nothing here applies without <code class="code">.ui</code>
+    <li><strong>Scoped, not global.</strong> Nothing here applies without <code>.ui</code>
       on an ancestor, the promise the rest of the base layer makes.</li>
     <li><strong>Semantic elements keep their meaning.</strong> Preflight unstyles
-      <code class="code">&lt;ul&gt;</code>, <code class="code">&lt;ol&gt;</code>,
-      <code class="code">&lt;h1&gt;</code> and <code class="code">&lt;button&gt;</code> down to nothing.
-      A bare <code class="code">&lt;ul&gt;</code> here keeps its indent and its bullets, a bare
-      <code class="code">&lt;button&gt;</code> still looks like a button, and headings keep their size
+      <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>,
+      <code>&lt;h1&gt;</code> and <code>&lt;button&gt;</code> down to nothing.
+      A bare <code>&lt;ul&gt;</code> here keeps its indent and its bullets, a bare
+      <code>&lt;button&gt;</code> still looks like a button, and headings keep their size
       — a semantic library whose bare markup lies is worse than no library.</li>
     <li><strong>Beside Tailwind, Preflight still strips bare markup.</strong> The scoped reset
-      leaves lists, heading sizes and <code class="code">&lt;button&gt;</code> chrome to the UA
-      rather than restating them, so Preflight strips those inside <code class="code">.ui</code>
+      leaves lists, heading sizes and <code>&lt;button&gt;</code> chrome to the UA
+      rather than restating them, so Preflight strips those inside <code>.ui</code>
       too; the classed components keep theirs. Disabling Preflight leaves the scoped reset as the
       only one. See <a class="link" href="#tailwind">Tailwind</a>.</li>
   </ul>
@@ -472,7 +476,7 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
         <h4 class="h2">Heading two</h4>
         <h5 class="h3">Heading three</h5>
         <p class="lead">A lead paragraph carries the sentence a section opens on.</p>
-        <p>Body copy is the default — no class needed inside <code class="code">.ui</code>.</p>
+        <p>Body copy is the default — no class needed inside <code>.ui</code>.</p>
         <p class="muted">Muted copy steps back one notch.</p>
         <p class="faint">Faint copy steps back two, and must not carry meaning alone.</p>
         <p class="mono">mono 00:12.401 · seq 1041</p>
@@ -484,11 +488,11 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
   <table data-table>
     <thead><tr><th>class</th><th>is</th></tr></thead>
     <tbody>
-      <tr data-class="h1"><td class="table-mono">.h1 .h2 .h3</td><td>the display scale, independent of <code class="code">h1…h6</code></td></tr>
+      <tr data-class="h1"><td class="table-mono">.h1 .h2 .h3</td><td>the display scale, independent of <code>h1…h6</code></td></tr>
       <tr data-class="eyebrow"><td class="table-mono">.eyebrow</td><td>small caps label above a heading</td></tr>
       <tr data-class="lead"><td class="table-mono">.lead</td><td>the opening sentence, one step up from body</td></tr>
-      <tr data-class="muted"><td class="table-mono">.muted</td><td><code class="code">--ui-fg-muted</code> — still AA</td></tr>
-      <tr data-class="faint"><td class="table-mono">.faint</td><td><code class="code">--ui-fg-faint</code> — decoration, never the only carrier</td></tr>
+      <tr data-class="muted"><td class="table-mono">.muted</td><td><code>--ui-fg-muted</code> — still AA</td></tr>
+      <tr data-class="faint"><td class="table-mono">.faint</td><td><code>--ui-fg-faint</code> — decoration, never the only carrier</td></tr>
       <tr data-class="mono"><td class="table-mono">.mono</td><td>the mono stack at body size</td></tr>
       <tr data-class="link"><td class="table-mono">.link</td><td>an accented, underlined anchor</td></tr>
     </tbody>
@@ -528,26 +532,26 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
     <tbody>
       <tr data-class="row"><td class="table-mono">.row</td><td>wrapping flex row, centred cross-axis</td></tr>
       <tr data-class="stack"><td class="table-mono">.stack</td><td>vertical flow with one gap</td></tr>
-      <tr data-class="spacer"><td class="table-mono">.spacer</td><td><code class="code">flex: 1 1 auto</code> — pushes what follows to the end</td></tr>
+      <tr data-class="spacer"><td class="table-mono">.spacer</td><td><code>flex: 1 1 auto</code> — pushes what follows to the end</td></tr>
       <tr data-class="hr"><td class="table-mono">.hr</td><td>a one-token rule</td></tr>
     </tbody>
   </table>
 
   <h3 class="h3" id="layout-attributes">Layout primitives (attributes)</h3>
 
-  <p class="doc-note">Tailwind claims three of these names as utilities — <code class="code">grid</code>,
-    <code class="code">container</code>, <code class="code">table</code>. Rather than rename them
+  <p class="doc-note">Tailwind claims three of these names as utilities — <code>grid</code>,
+    <code>container</code>, <code>table</code>. Rather than rename them
     or prefix the library, they are
     <strong>data attributes</strong>: Tailwind never emits an attribute selector, so the collision is
     impossible by construction, the names survive, and specificity is unchanged
-    (<code class="code">0,1,0</code> either way). The rule: <em>a layout primitive Tailwind also
+    (<code>0,1,0</code> either way). The rule: <em>a layout primitive Tailwind also
     claims is an attribute; a component is a class.</em></p>
 
   <table data-table>
     <thead><tr><th>attribute</th><th>is</th></tr></thead>
     <tbody>
-      <tr data-class="[data-container]"><td class="table-mono">[data-container]</td><td>centred, max <code class="code">--ui-container</code>, gutters</td></tr>
-      <tr data-class="[data-grid]"><td class="table-mono">[data-grid]</td><td><code class="code">auto-fit</code> columns with a <code class="code">--ui-grid-min</code> floor</td></tr>
+      <tr data-class="[data-container]"><td class="table-mono">[data-container]</td><td>centred, max <code>--ui-container</code>, gutters</td></tr>
+      <tr data-class="[data-grid]"><td class="table-mono">[data-grid]</td><td><code>auto-fit</code> columns with a <code>--ui-grid-min</code> floor</td></tr>
       <tr data-class="[data-table]"><td class="table-mono">[data-table]</td><td>the table skin — see <a class="link" href="#table">Table</a></td></tr>
     </tbody>
   </table>
@@ -556,9 +560,9 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
   &lt;div data-grid style="--ui-grid-min: 340px"&gt;…&lt;/div&gt;
   &lt;table data-table class="table-hover"&gt;…&lt;/table&gt;
 &lt;/main&gt;</pre>
-  <p class="doc-note">The table modifiers (<code class="code">.table-hover</code>,
-    <code class="code">.table-mono</code>, <code class="code">.table-num</code>,
-    <code class="code">.table-wrap</code>) stay classes: Tailwind does not claim them.</p>
+  <p class="doc-note">The table modifiers (<code>.table-hover</code>,
+    <code>.table-mono</code>, <code>.table-num</code>,
+    <code>.table-wrap</code>) stay classes: Tailwind does not claim them.</p>
 </section>
 
 <section class="doc-section" id="button" data-component="button">
@@ -566,7 +570,7 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
     <p class="eyebrow">controls</p>
     <h2 class="h1">Button</h2>
     <p class="lead">One base class and a modifier for the job. A latched button is
-      <code class="code">.is-on</code>, never a second variant class.</p>
+      <code>.is-on</code>, never a second variant class.</p>
   </header>
 
   <figure class="doc-ex" data-example="button-variants">
@@ -633,11 +637,11 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
       <tr data-class="btn-danger"><td class="table-mono">.btn-danger</td><td>filled danger, for a destructive commit</td></tr>
       <tr data-class="btn-ghost"><td class="table-mono">.btn-ghost</td><td>transparent until hover — for a row’s own actions</td></tr>
       <tr data-class="btn-quiet"><td class="table-mono">.btn-quiet</td><td>sunken fill, muted ink — the toolbar default</td></tr>
-      <tr data-class="btn-outline"><td class="table-mono">.btn-outline</td><td>+ <code class="code">-accent</code> <code class="code">-info</code></td></tr>
+      <tr data-class="btn-outline"><td class="table-mono">.btn-outline</td><td>+ <code>-accent</code> <code>-info</code></td></tr>
       <tr data-class="btn-sm"><td class="table-mono">.btn-sm .btn-lg</td><td>sizes; combine with any variant</td></tr>
-      <tr data-class="btn-icon"><td class="table-mono">.btn-icon</td><td>square; needs an <code class="code">aria-label</code></td></tr>
+      <tr data-class="btn-icon"><td class="table-mono">.btn-icon</td><td>square; needs an <code>aria-label</code></td></tr>
       <tr data-class="btn-group"><td class="table-mono">.btn-group</td><td>joins buttons into one control</td></tr>
-      <tr data-class="is-on"><td class="table-mono">.is-on</td><td>latched — not <code class="code">aria-pressed</code> as well</td></tr>
+      <tr data-class="is-on"><td class="table-mono">.is-on</td><td>latched — not <code>aria-pressed</code> as well</td></tr>
     </tbody>
   </table>
 </section>
@@ -647,7 +651,7 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
     <p class="eyebrow">controls</p>
     <h2 class="h1">Inputs &amp; selects</h2>
     <p class="lead">A field is a label, a control and an optional hint. Validity is
-      <code class="code">aria-invalid</code>, because the attribute already exists.</p>
+      <code>aria-invalid</code>, because the attribute already exists.</p>
   </header>
 
   <figure class="doc-ex" data-example="form-field">
@@ -714,29 +718,29 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
       <tr data-class="field"><td class="table-mono">.field</td><td>the label / control / hint stack</td></tr>
       <tr data-class="label"><td class="table-mono">.label</td><td>the control's name</td></tr>
       <tr data-class="hint"><td class="table-mono">.hint</td><td>the sentence under it</td></tr>
-      <tr data-class="input"><td class="table-mono">.input</td><td>+ <code class="code">-sm</code> <code class="code">-lg</code> <code class="code">-mono</code> <code class="code">-num</code> (tabular, right-aligned) <code class="code">-invalid</code></td></tr>
-      <tr data-class="select"><td class="table-mono">.select</td><td>+ <code class="code">-sm</code>; caret drawn, gutter reserved</td></tr>
+      <tr data-class="input"><td class="table-mono">.input</td><td>+ <code>-sm</code> <code>-lg</code> <code>-mono</code> <code>-num</code> (tabular, right-aligned) <code>-invalid</code></td></tr>
+      <tr data-class="select"><td class="table-mono">.select</td><td>+ <code>-sm</code>; caret drawn, gutter reserved</td></tr>
       <tr data-class="textarea"><td class="table-mono">.textarea</td><td>the same skin, resizable</td></tr>
-      <tr data-class="aria-invalid"><td class="table-mono">[aria-invalid]</td><td>the danger ring — prefer it to <code class="code">.input-invalid</code></td></tr>
+      <tr data-class="aria-invalid"><td class="table-mono">[aria-invalid]</td><td>the danger ring — prefer it to <code>.input-invalid</code></td></tr>
     </tbody>
   </table>
 
   <h3 class="doc-h3">The iOS floor</h3>
   <p class="doc-note">Safari on iOS zooms the viewport in when it focuses a form control computing
     under 16px, and never zooms back out — one tap on a toolbar filter leaves the page magnified.
-    The compact scale sits under that line: 12px (<code class="code">-sm</code>) and 13px
-    (<code class="code">.input</code>, <code class="code">.select</code>,
-    <code class="code">.textarea</code>); only <code class="code">.input-lg</code> reaches 16px. So
-    <code class="code">ui.css</code> carries an iOS-only floor:</p>
+    The compact scale sits under that line: 12px (<code>-sm</code>) and 13px
+    (<code>.input</code>, <code>.select</code>,
+    <code>.textarea</code>); only <code>.input-lg</code> reaches 16px. So
+    <code>ui.css</code> carries an iOS-only floor:</p>
   <pre class="readout">@supports (-webkit-touch-callout: none) {
   .input, .input-lg, .input-sm, .select, .select-sm, .textarea { font-size: 16px; }
 }</pre>
-  <p class="doc-note"><code class="code">-webkit-touch-callout</code> is WebKit-on-iOS only, so the
+  <p class="doc-note"><code>-webkit-touch-callout</code> is WebKit-on-iOS only, so the
     compact scale is untouched wherever the zoom cannot happen. The two usual fixes
-    are worse: <code class="code">maximum-scale=1</code> in the viewport meta takes pinch-zoom
+    are worse: <code>maximum-scale=1</code> in the viewport meta takes pinch-zoom
     from everyone, and a blanket 16px inflates every toolbar on desktop. The
-    content-sized widths (<code class="code">.input-num</code>'s <code class="code">8ch</code>,
-    <code class="code">.select-sm</code>'s <code class="code">auto</code>) grow with the text on iOS
+    content-sized widths (<code>.input-num</code>'s <code>8ch</code>,
+    <code>.select-sm</code>'s <code>auto</code>) grow with the text on iOS
     instead of clipping it. A new control with its own font-size joins that block.</p>
 </section>
 
@@ -760,7 +764,7 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
   </figure>
 
   <figure class="doc-ex" data-example="toggle-segmented">
-    <figcaption class="doc-ex-cap">segmented — exclusive choice, <code class="code">aria-pressed</code> carries it</figcaption>
+    <figcaption class="doc-ex-cap">segmented — exclusive choice, <code>aria-pressed</code> carries it</figcaption>
     <div class="doc-ex-live" data-live>
       <div class="segmented" role="group" aria-label="source">
         <button type="button" aria-pressed="true">live</button>
@@ -770,7 +774,8 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
     </div>
   </figure>
 
-  <p class="doc-note">The appbar's theme control is a segmented group.</p>
+  <p class="doc-note">The appbar's theme control is a segmented group, drawn by
+    <a class="link" href="#theme-js">theme.js</a>.</p>
 </section>
 
 <section class="doc-section" id="pill" data-component="pill">
@@ -812,7 +817,7 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
   </figure>
 
   <figure class="doc-ex" data-example="chip-values">
-    <figcaption class="doc-ex-cap">chip — the value in <code class="code">&lt;b&gt;</code></figcaption>
+    <figcaption class="doc-ex-cap">chip — the value in <code>&lt;b&gt;</code></figcaption>
     <div class="doc-ex-live" data-live>
       <div class="chip-row">
         <span class="chip">wpm <b>172</b></span>
@@ -839,14 +844,14 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
   <table data-table>
     <thead><tr><th>class</th><th>moods</th><th>and</th></tr></thead>
     <tbody>
-      <tr data-class="pill"><td class="table-mono">.pill</td><td class="table-mono">-accent -danger -info -ok -warn</td><td><code class="code">.is-active</code> for the current one</td></tr>
+      <tr data-class="pill"><td class="table-mono">.pill</td><td class="table-mono">-accent -danger -info -ok -warn</td><td><code>.is-active</code> for the current one</td></tr>
       <tr data-class="badge"><td class="table-mono">.badge</td><td class="table-mono">-accent -danger -info -ok -warn</td><td>keep the tag short</td></tr>
-      <tr data-class="chip"><td class="table-mono">.chip</td><td class="table-mono">-danger -ok -warn</td><td><code class="code">.chip-row</code> groups them</td></tr>
-      <tr data-class="dot"><td class="table-mono">.dot</td><td class="table-mono">-danger -info -ok -warn</td><td><code class="code">.dot-pulse</code> while live</td></tr>
+      <tr data-class="chip"><td class="table-mono">.chip</td><td class="table-mono">-danger -ok -warn</td><td><code>.chip-row</code> groups them</td></tr>
+      <tr data-class="dot"><td class="table-mono">.dot</td><td class="table-mono">-danger -info -ok -warn</td><td><code>.dot-pulse</code> while live</td></tr>
     </tbody>
   </table>
-  <p class="doc-note">Inside <code class="code">.ui</code>, <code class="code">.dot-pulse</code> stops under
-    <code class="code">prefers-reduced-motion</code>, so the dot must never be the only carrier of
+  <p class="doc-note">Inside <code>.ui</code>, <code>.dot-pulse</code> stops under
+    <code>prefers-reduced-motion</code>, so the dot must never be the only carrier of
     "live" — pair it with a word, as above.</p>
 </section>
 
@@ -872,7 +877,7 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
         </div>
         <div class="notice notice-warn">
           <svg class="icon" aria-hidden="true"><use href="#ph-warning" /></svg>
-          <span>3 gaps in the <code class="code">ears</code> channel.</span>
+          <span>3 gaps in the <code>ears</code> channel.</span>
         </div>
         <div class="notice notice-danger">
           <svg class="icon" aria-hidden="true" style="color: var(--ui-danger)"><use href="#ph-x" /></svg>
@@ -885,7 +890,7 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
   <table data-table>
     <thead><tr><th>class</th><th>is</th></tr></thead>
     <tbody>
-      <tr data-class="notice"><td class="table-mono">.notice</td><td>neutral box; an icon and a <code class="code">&lt;span&gt;</code> inside</td></tr>
+      <tr data-class="notice"><td class="table-mono">.notice</td><td>neutral box; an icon and a <code>&lt;span&gt;</code> inside</td></tr>
       <tr data-class="notice-ok"><td class="table-mono">+ -danger -info -ok -warn</td><td>tint, border and rail</td></tr>
     </tbody>
   </table>
@@ -896,8 +901,8 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
     <p class="eyebrow">status</p>
     <h2 class="h1">Strip</h2>
     <p class="lead">Chrome: full-bleed, one line, small mono. It belongs directly under
-      <code class="code">.appbar</code> as a sibling — <em>outside</em>
-      <code class="code">[data-container]</code>, so it spans the viewport.</p>
+      <code>.appbar</code> as a sibling — <em>outside</em>
+      <code>[data-container]</code>, so it spans the viewport.</p>
   </header>
 
   <figure class="doc-ex" data-example="strip-moods">
@@ -913,8 +918,8 @@ document.documentElement.removeAttribute("data-theme");  <span class="readout-ke
   </figure>
 
   <p class="doc-note"><strong>A strip does not survive
-    <code class="code">el.className = "strip-warn"</code>.</strong> Wholesale assignment drops
-    <code class="code">.strip</code>, and a mood modifier alone styles nothing, so the
+    <code>el.className = "strip-warn"</code>.</strong> Wholesale assignment drops
+    <code>.strip</code>, and a mood modifier alone styles nothing, so the
     bar collapses to unstyled text. Toggle the mood class:</p>
   <pre class="readout">strip.classList.remove("strip-ok", "strip-warn");
 strip.classList.add("strip-danger");</pre>
@@ -922,7 +927,7 @@ strip.classList.add("strip-danger");</pre>
   <table data-table>
     <thead><tr><th>class</th><th>is</th></tr></thead>
     <tbody>
-      <tr data-class="strip"><td class="table-mono">.strip</td><td>the bar; <code class="code">display: flex</code></td></tr>
+      <tr data-class="strip"><td class="table-mono">.strip</td><td>the bar; <code>display: flex</code></td></tr>
       <tr data-class="strip-tag"><td class="table-mono">.strip-tag</td><td>the channel name at the left</td></tr>
       <tr data-class="strip-msg"><td class="table-mono">.strip-msg</td><td>the sentence; truncates rather than wraps</td></tr>
       <tr data-class="strip-ok"><td class="table-mono">+ -accent -danger -info -ok -warn</td><td>the mood</td></tr>
@@ -949,9 +954,9 @@ strip.classList.add("strip-danger");</pre>
     </div>
   </figure>
 
-  <p class="doc-note">The single child <code class="code">&lt;span&gt;</code> is the fill and is
+  <p class="doc-note">The single child <code>&lt;span&gt;</code> is the fill and is
     required — the track cannot paint itself and animate at once. Set the value with
-    <code class="code">el.style.setProperty("--ui-meter-value", pct + "%")</code>.</p>
+    <code>el.style.setProperty("--ui-meter-value", pct + "%")</code>.</p>
 
   <table data-table>
     <thead><tr><th>class</th><th>is</th></tr></thead>
@@ -1010,7 +1015,7 @@ strip.classList.add("strip-danger");</pre>
       <tr data-class="metric-value"><td class="table-mono">.metric-value</td><td>the number, tabular</td></tr>
       <tr data-class="metric-label"><td class="table-mono">.metric-label</td><td>what it counts</td></tr>
       <tr data-class="metric-delta-up"><td class="table-mono">.metric-delta-up / -down</td><td>better / worse, not larger / smaller</td></tr>
-      <tr data-class="readout"><td class="table-mono">.readout</td><td>a <code class="code">&lt;pre&gt;</code>; keeps its own newlines</td></tr>
+      <tr data-class="readout"><td class="table-mono">.readout</td><td>a <code>&lt;pre&gt;</code>; keeps its own newlines</td></tr>
       <tr data-class="readout-key"><td class="table-mono">.readout-key</td><td>the event name</td></tr>
       <tr data-class="readout-t"><td class="table-mono">.readout-t</td><td>the timestamp</td></tr>
     </tbody>
@@ -1045,10 +1050,10 @@ strip.classList.add("strip-danger");</pre>
   <table data-table>
     <thead><tr><th>class</th><th>is</th></tr></thead>
     <tbody>
-      <tr data-class="orb"><td class="table-mono">.orb</td><td>the button; size from <code class="code">--ui-orb-size</code></td></tr>
+      <tr data-class="orb"><td class="table-mono">.orb</td><td>the button; size from <code>--ui-orb-size</code></td></tr>
       <tr data-class="orb-ring"><td class="table-mono">.orb-ring</td><td>the halo that breathes while open</td></tr>
-      <tr data-class="orb-slash"><td class="table-mono">.orb-slash</td><td>drawn only under <code class="code">.is-muted</code></td></tr>
-      <tr data-class="is-muted"><td class="table-mono">.is-muted</td><td>muted; mirror it into <code class="code">aria-pressed</code> and the label</td></tr>
+      <tr data-class="orb-slash"><td class="table-mono">.orb-slash</td><td>drawn only under <code>.is-muted</code></td></tr>
+      <tr data-class="is-muted"><td class="table-mono">.is-muted</td><td>muted; mirror it into <code>aria-pressed</code> and the label</td></tr>
     </tbody>
   </table>
 </section>
@@ -1071,7 +1076,7 @@ strip.classList.add("strip-danger");</pre>
             <span class="spacer"></span>
             <span class="badge">28</span>
           </div>
-          <div class="card-body muted">The body takes the padding; a <code class="code">.stack</code> on it takes the rhythm.</div>
+          <div class="card-body muted">The body takes the padding; a <code>.stack</code> on it takes the rhythm.</div>
           <div class="card-foot">
             <span class="hint">28 advertised · 4 shown</span>
             <span class="spacer"></span>
@@ -1092,7 +1097,7 @@ strip.classList.add("strip-danger");</pre>
     <thead><tr><th>class</th><th>is</th></tr></thead>
     <tbody>
       <tr data-class="card"><td class="table-mono">.card</td><td>the surface</td></tr>
-      <tr data-class="card-head"><td class="table-mono">.card-head</td><td>a flex row; a <code class="code">.spacer</code> pushes trailing controls</td></tr>
+      <tr data-class="card-head"><td class="table-mono">.card-head</td><td>a flex row; a <code>.spacer</code> pushes trailing controls</td></tr>
       <tr data-class="card-body"><td class="table-mono">.card-body</td><td>the padded content</td></tr>
       <tr data-class="card-foot"><td class="table-mono">.card-foot</td><td>a sunken row for hints and actions</td></tr>
       <tr data-class="card-hoverable"><td class="table-mono">.card-hoverable</td><td>lifts on hover</td></tr>
@@ -1105,7 +1110,7 @@ strip.classList.add("strip-danger");</pre>
     <p class="eyebrow">surfaces</p>
     <h2 class="h1">Panel</h2>
     <p class="lead">The instrument frame: a named head with a coloured rail, and a body. Its hue
-      is <code class="code">--ui-panel-accent</code>, where a page's own channel colours enter the
+      is <code>--ui-panel-accent</code>, where a page's own channel colours enter the
       library; unset, the rail is transparent and the name plain ink.</p>
   </header>
 
@@ -1120,12 +1125,12 @@ strip.classList.add("strip-danger");</pre>
           <span class="badge">418</span>
           <button class="btn btn-ghost btn-sm" type="button">pause</button>
         </div>
-        <div class="panel-body muted">The body is a plain block; give it <code class="code">.stack</code> when its children need rhythm.</div>
+        <div class="panel-body muted">The body is a plain block; give it <code>.stack</code> when its children need rhythm.</div>
       </div>
     </div>
   </figure>
 
-  <p class="doc-note"><code class="code">.panel-name</code> is styling, not structure. When the
+  <p class="doc-note"><code>.panel-name</code> is styling, not structure. When the
     head <em>is</em> the document's heading, use a heading class and let the element carry the
     outline:</p>
 
@@ -1152,7 +1157,7 @@ strip.classList.add("strip-danger");</pre>
       <tr data-class="panel-name"><td class="table-mono">.panel-name</td><td>the channel name, in the accent</td></tr>
       <tr data-class="panel-sub"><td class="table-mono">.panel-sub</td><td>the qualifier beside it</td></tr>
       <tr data-class="panel-body"><td class="table-mono">.panel-body</td><td>the content</td></tr>
-      <tr data-class="panel-wide"><td class="table-mono">.panel-wide</td><td><code class="code">grid-column: 1 / -1</code> — works on a card too</td></tr>
+      <tr data-class="panel-wide"><td class="table-mono">.panel-wide</td><td><code>grid-column: 1 / -1</code> — works on a card too</td></tr>
     </tbody>
   </table>
 </section>
@@ -1184,8 +1189,8 @@ strip.classList.add("strip-danger");</pre>
     </div>
   </figure>
 
-  <p class="doc-note">The current page is both <code class="code">.is-active</code> and
-    <code class="code">aria-current="page"</code> — the one place the library asks for
+  <p class="doc-note">The current page is both <code>.is-active</code> and
+    <code>aria-current="page"</code> — the one place the library asks for
     both, because the class styles a pill the attribute cannot reach.</p>
 </section>
 
@@ -1240,10 +1245,10 @@ strip.classList.add("strip-danger");</pre>
     </div>
   </figure>
 
-  <p class="doc-note">Use a <code class="code">&lt;button&gt;</code> (or set
-    <code class="code">role="option"</code> with <code class="code">aria-selected</code>) so the
+  <p class="doc-note">Use a <code>&lt;button&gt;</code> (or set
+    <code>role="option"</code> with <code>aria-selected</code>) so the
     row is reachable by keyboard. Actions show on hover, focus, focus-within and
-    <code class="code">.is-current</code>, so a long list does not read as a wall of buttons.</p>
+    <code>.is-current</code>, so a long list does not read as a wall of buttons.</p>
 
   <table data-table>
     <thead><tr><th>class</th><th>is</th></tr></thead>
@@ -1251,7 +1256,7 @@ strip.classList.add("strip-danger");</pre>
       <tr data-class="list"><td class="table-mono">.list</td><td>the container</td></tr>
       <tr data-class="listrow"><td class="table-mono">.listrow</td><td>a row: name, meta, actions</td></tr>
       <tr data-class="is-current"><td class="table-mono">.is-current</td><td>fills the row and promotes the meta from faint to muted ink — faint loses AA against a tint</td></tr>
-      <tr data-class="is-busy"><td class="table-mono">.is-busy</td><td>pulses; stops under <code class="code">prefers-reduced-motion</code> inside <code class="code">.ui</code></td></tr>
+      <tr data-class="is-busy"><td class="table-mono">.is-busy</td><td>pulses; stops under <code>prefers-reduced-motion</code> inside <code>.ui</code></td></tr>
       <tr data-class="is-warned"><td class="table-mono">.is-warned</td><td>rail and name only — it does <em>not</em> fill: two tints in one list read as one muddled emphasis, and selection owns the tint</td></tr>
     </tbody>
   </table>
@@ -1261,7 +1266,7 @@ strip.classList.add("strip-danger");</pre>
   <header class="stack">
     <p class="eyebrow">collections</p>
     <h2 class="h1">Table</h2>
-    <p class="lead">A real <code class="code">&lt;table&gt;</code>, styled. Column behaviour is
+    <p class="lead">A real <code>&lt;table&gt;</code>, styled. Column behaviour is
       per-cell: mono, numeric, or allowed to wrap.</p>
   </header>
 
@@ -1328,7 +1333,7 @@ strip.classList.add("strip-danger");</pre>
     <thead><tr><th>class</th><th>is</th></tr></thead>
     <tbody>
       <tr data-class="transcript"><td class="table-mono">.transcript</td><td>the scroll</td></tr>
-      <tr data-class="transcript-turn"><td class="table-mono">.transcript-turn</td><td>+ <code class="code">-self</code> <code class="code">-agent</code></td></tr>
+      <tr data-class="transcript-turn"><td class="table-mono">.transcript-turn</td><td>+ <code>-self</code> <code>-agent</code></td></tr>
       <tr data-class="transcript-who"><td class="table-mono">.transcript-who</td><td>speaker and time</td></tr>
       <tr data-class="transcript-text"><td class="table-mono">.transcript-text</td><td>the words</td></tr>
       <tr data-class="word-stable"><td class="table-mono">.word-stable</td><td>settled — will not be revised</td></tr>
@@ -1347,7 +1352,7 @@ strip.classList.add("strip-danger");</pre>
   </header>
 
   <figure class="doc-ex" data-example="icon-sizes">
-    <figcaption class="doc-ex-cap">sizes, and <code class="code">currentColor</code> inherited</figcaption>
+    <figcaption class="doc-ex-cap">sizes, and <code>currentColor</code> inherited</figcaption>
     <div class="doc-ex-live" data-live>
       <div class="row">
         <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-microphone" /></svg>
@@ -1360,17 +1365,17 @@ strip.classList.add("strip-danger");</pre>
   </figure>
 
   <p class="doc-note">Inline the sprite once per document. An external
-    <code class="code">&lt;use href="file.svg#id"&gt;</code> does not resolve over
-    <code class="code">file://</code> and costs a request over HTTP.</p>
+    <code>&lt;use href="file.svg#id"&gt;</code> does not resolve over
+    <code>file://</code> and costs a request over HTTP.</p>
   <pre class="readout">&lt;body&gt;
   &lt;!-- paste icons/sprite.svg here --&gt;
   &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="#ph-microphone"&gt;&lt;/use&gt;&lt;/svg&gt;</pre>
 
   <h3 class="doc-h3">The subset</h3>
   <div class="doc-icons" id="icon-grid"></div>
-  <p class="doc-note">To add one, drop its file into <code class="code">icons/svg/</code> from
-    <code class="code">@phosphor-icons/core@2.x/assets/regular/</code> and add a matching
-    <code class="code">&lt;symbol&gt;</code> to <code class="code">icons/sprite.svg</code> and to the
+  <p class="doc-note">To add one, drop its file into <code>icons/svg/</code> from
+    <code>@phosphor-icons/core@2.x/assets/regular/</code> and add a matching
+    <code>&lt;symbol&gt;</code> to <code>icons/sprite.svg</code> and to the
     sprite inlined in each page; the suite fails until all four agree.</p>
 </section>
 
@@ -1402,9 +1407,9 @@ strip.classList.add("strip-danger");</pre>
   <table data-table>
     <thead><tr><th>class</th><th>is</th></tr></thead>
     <tbody>
-      <tr data-class="code"><td class="table-mono">.code</td><td>inline code — a tinted mono run</td></tr>
+      <tr data-class="code"><td class="table-mono">.code</td><td>inline code — a tinted mono run; inside <code>.docs-shell</code> a bare <code>&lt;code&gt;</code> is the same without the class</td></tr>
       <tr data-class="kbd"><td class="table-mono">.kbd</td><td>a key cap</td></tr>
-      <tr data-class="tip"><td class="table-mono">.tip</td><td>with <code class="code">data-ui-tip="…"</code>; a static hint on a static anchor</td></tr>
+      <tr data-class="tip"><td class="table-mono">.tip</td><td>with <code>data-ui-tip="…"</code>; a static hint on a static anchor</td></tr>
       <tr data-class="empty"><td class="table-mono">.empty</td><td>the sentence that stands in for content that has not arrived</td></tr>
     </tbody>
   </table>
@@ -1415,28 +1420,28 @@ strip.classList.add("strip-danger");</pre>
     <p class="eyebrow">alongside</p>
     <h2 class="h1">Tailwind</h2>
     <!-- ※ tailwind-compatibility -->
-    <p class="lead"><code class="code">ui.css</code> declares
-      <code class="code">@layer ui.tokens, ui.base, ui.components</code> and puts every rule inside
-      one of them. Under Tailwind v4, import <code class="code">tailwindcss</code> first, then
-      <code class="code">ui.css</code> <strong>into its <code class="code">components</code>
-      layer</strong>, so <code class="code">class="btn px-6"</code> works with no
-      <code class="code">!important</code> and no arbitrary specificity war:</p>
+    <p class="lead"><code>ui.css</code> declares
+      <code>@layer ui.tokens, ui.base, ui.components</code> and puts every rule inside
+      one of them. Under Tailwind v4, import <code>tailwindcss</code> first, then
+      <code>ui.css</code> <strong>into its <code>components</code>
+      layer</strong>, so <code>class="btn px-6"</code> works with no
+      <code>!important</code> and no arbitrary specificity war:</p>
   </header>
 
   <pre class="readout">@import "tailwindcss";
 @import "./ui.css" layer(components);</pre>
 
-  <p class="doc-note">Tailwind v4 declares <code class="code">@layer theme, base, components, utilities</code>,
-    and <code class="code">ui.*</code> nests as <code class="code">components.ui.*</code>: after
-    Preflight in <code class="code">base</code>, before <code class="code">utilities</code>. So a
-    <code class="code">.btn</code> keeps its padding against Preflight's <code class="code">button</code>
-    reset, and a utility wins any residual tie — a <code class="code">p-0</code> next to a
-    <code class="code">.card</code> removes the padding. Imported bare before Tailwind, <code class="code">ui.*</code> declares first and sorts
-    below <code class="code">base</code>, and Preflight strips every component.</p>
+  <p class="doc-note">Tailwind v4 declares <code>@layer theme, base, components, utilities</code>,
+    and <code>ui.*</code> nests as <code>components.ui.*</code>: after
+    Preflight in <code>base</code>, before <code>utilities</code>. So a
+    <code>.btn</code> keeps its padding against Preflight's <code>button</code>
+    reset, and a utility wins any residual tie — a <code>p-0</code> next to a
+    <code>.card</code> removes the padding. Imported bare before Tailwind, <code>ui.*</code> declares first and sorts
+    below <code>base</code>, and Preflight strips every component.</p>
 
   <p class="doc-note">Tailwind v3 leaves Preflight and the utilities unlayered, and unlayered rules
     beat every layer: there, disable Preflight
-    (<code class="code">corePlugins: { preflight: false }</code>).</p>
+    (<code>corePlugins: { preflight: false }</code>).</p>
 
   <p class="doc-note">The components use no Tailwind-reserved class prefix, so there is nothing to
     purge or safelist; the three layout names Tailwind does claim are
@@ -1449,39 +1454,47 @@ strip.classList.add("strip-danger");</pre>
   <header class="stack">
     <p class="eyebrow">alongside</p>
     <h2 class="h1">The docs shell</h2>
-    <p class="lead"><code class="code">docs.css</code> sits beside <code class="code">ui.css</code>:
+    <p class="lead"><code>docs.css</code> sits beside <code>ui.css</code>:
       the layout shell every project docs page under gigantic.dev shares — container, prose measure,
       section rhythm, and the furniture they all carry.</p>
   </header>
 
-  <p class="doc-note">The furniture: <code class="code">.docs-shell</code>,
-    <code class="code">.docs-lead</code>, <code class="code">.docs-flavor</code>,
-    <code class="code">.docs-note</code>, <code class="code">.docs-toc</code>,
-    <code class="code">.docs-section</code>, <code class="code">.docs-foot</code>,
-    <code class="code">pre.snippet</code> / <code class="code">pre.tree</code>,
-    <code class="code">.snippet-note</code>, <code class="code">ul.claims</code>,
-    <code class="code">ol.steps</code>, <code class="code">figure.figure</code>. Consumers link
-    both from the CDN, then their own <code class="code">page.css</code> for what is theirs:</p>
+  <p class="doc-note">The furniture: <code>.docs-shell</code>,
+    <code>.docs-lead</code>, <code>.docs-flavor</code>,
+    <code>.docs-note</code>, <code>.docs-toc</code>,
+    <code>.docs-section</code>, <code>.docs-foot</code>,
+    <code>pre.snippet</code> / <code>pre.tree</code>,
+    <code>.snippet-note</code>, <code>ul.claims</code>,
+    <code>ol.steps</code>, <code>figure.figure</code>. Consumers link
+    both from the CDN, then their own <code>page.css</code> for what is theirs, and
+    <a class="link" href="#theme-js">theme.js</a> for the toggle:</p>
   <pre class="readout">&lt;link rel="stylesheet" href="https://gigantic.dev/ui/ui.css" /&gt;
 &lt;link rel="stylesheet" href="https://gigantic.dev/ui/docs.css" /&gt;
-&lt;link rel="stylesheet" href="page.css" /&gt;</pre>
+&lt;link rel="stylesheet" href="page.css" /&gt;
+&lt;script src="https://gigantic.dev/ui/theme.js"&gt;&lt;/script&gt;</pre>
 
-  <p class="doc-note">Its tokens join <code class="code">ui.tokens</code> —
-    <code class="code">--ui-measure</code> (52rem, the one prose measure) and
-    <code class="code">--ui-measure-wide</code> (60rem, lists and steps) — and its rules sit in
-    <code class="code">ui.docs</code>, a layer after <code class="code">ui.components</code>.
+  <p class="doc-note">Inline code needs no class: inside <code>.docs-shell</code> a bare
+    <code>&lt;code&gt;</code> outside a <code>pre</code> is
+    <a class="link" href="#misc">.code</a>, declaration for declaration. A
+    <code>&lt;code&gt;</code> that carries a class keeps that class's look, so
+    <code>class="code"</code> still works, there and outside the shell.</p>
+
+  <p class="doc-note">Its tokens join <code>ui.tokens</code> —
+    <code>--ui-measure</code> (52rem, the one prose measure) and
+    <code>--ui-measure-wide</code> (60rem, lists and steps) — and its rules sit in
+    <code>ui.docs</code>, a layer after <code>ui.components</code>.
     The breakpoints are constants stated once in its header comment, because a media query cannot read a custom property: <strong>900px</strong> (the
     gigantic.dev rail docks and offsets the page by 224px; below it, a 48px strip) and
     <strong>640px</strong> (phone).</p>
 
   <h3 class="doc-h3">Figures</h3>
   <p class="doc-note">A figure is drawn in the page — HTML boxes, inline SVG or a chart — on the
-    <code class="code">--ui-*</code> tokens, so it themes itself; <a class="link" href="#layers">Layers</a>
-    is one. <code class="code">figure.figure</code> frames it at the container width with its
-    caption in <code class="code">--ui-fg-faint</code> at the prose measure.</p>
+    <code>--ui-*</code> tokens, so it themes itself; <a class="link" href="#layers">Layers</a>
+    is one. <code>figure.figure</code> frames it at the container width with its
+    caption in <code>--ui-fg-faint</code> at the prose measure.</p>
 
-  <p class="doc-note">Consumers link latest, so every change to <code class="code">ui.css</code> or
-    <code class="code">docs.css</code> is <strong>additive</strong> or ships with the consumer
+  <p class="doc-note">Consumers link latest, so every change to <code>ui.css</code> or
+    <code>docs.css</code> is <strong>additive</strong> or ships with the consumer
     updates it needs — a renamed class or a removed token breaks every docs page at once.</p>
 </section>
 
@@ -1499,14 +1512,14 @@ strip.classList.add("strip-danger");</pre>
     <li><strong>Time rulers</strong> — tick density is a function of the visible span.</li>
     <li><strong>Scrub timelines</strong> — playhead, seek and drag belong to a media element.</li>
     <li><strong>Event-lane rows</strong> — lane assignment is a layout of the data, not of the DOM.</li>
-    <li><strong>Pointer-following tooltips</strong> — <code class="code">.tip</code> is a static hint
+    <li><strong>Pointer-following tooltips</strong> — <code>.tip</code> is a static hint
       on a static anchor; a crosshair that tracks the cursor and reads the nearest datum is plotting
       code.</li>
     <li><strong>Fixed-height plot rows</strong> — the height is chosen against the value range.</li>
   </ul>
 
-  <p class="doc-note">Build them on top: <code class="code">.panel</code> for the frame,
-    <code class="code">.readout</code> for the values, <code class="code">--ui-panel-accent</code> and
+  <p class="doc-note">Build them on top: <code>.panel</code> for the frame,
+    <code>.readout</code> for the values, <code>--ui-panel-accent</code> and
     your own hue tokens for the colour.</p>
 </section>
 
@@ -1515,16 +1528,16 @@ strip.classList.add("strip-danger");</pre>
     <p class="eyebrow">the page itself</p>
     <h2 class="h1">Layers</h2>
     <p class="lead">Every rule sits in a cascade layer, declared in one statement before any rule:
-      <code class="code">ui.tokens</code>, <code class="code">ui.base</code>,
-      <code class="code">ui.components</code>, then <code class="code">ui.docs</code> from
-      <code class="code">docs.css</code>.</p>
+      <code>ui.tokens</code>, <code>ui.base</code>,
+      <code>ui.components</code>, then <code>ui.docs</code> from
+      <code>docs.css</code>.</p>
   </header>
 
   <figure class="figure doc-layers">
     <div class="doc-layers-frame">
-      <div class="doc-layers-box"><span class="doc-layers-name">① ui.tokens</span><span class="doc-layers-file">ui.css · docs.css</span><span>every <code class="code">--ui-*</code> value; nothing here paints</span></div>
+      <div class="doc-layers-box"><span class="doc-layers-name">① ui.tokens</span><span class="doc-layers-file">ui.css · docs.css</span><span>every <code>--ui-*</code> value; nothing here paints</span></div>
       <svg class="doc-layers-arrow" viewBox="0 0 32 8" aria-hidden="true"><defs><marker id="doc-layers-head" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" /></marker></defs><path d="M0 4H32" /></svg>
-      <div class="doc-layers-box"><span class="doc-layers-name">② ui.base</span><span class="doc-layers-file">ui.css</span><span>the reset and ground under <code class="code">.ui</code>; type and layout classes; <code class="code">[hidden]</code></span></div>
+      <div class="doc-layers-box"><span class="doc-layers-name">② ui.base</span><span class="doc-layers-file">ui.css</span><span>the reset and ground under <code>.ui</code>; type and layout classes; <code>[hidden]</code></span></div>
       <svg class="doc-layers-arrow" viewBox="0 0 32 8" aria-hidden="true"><path d="M0 4H32" /></svg>
       <div class="doc-layers-box"><span class="doc-layers-name">③ ui.components</span><span class="doc-layers-file">ui.css</span><span>every component class; section order is cascade order</span></div>
       <svg class="doc-layers-arrow" viewBox="0 0 32 8" aria-hidden="true"><path d="M0 4H32" /></svg>
@@ -1532,7 +1545,7 @@ strip.classList.add("strip-danger");</pre>
       <svg class="doc-layers-arrow" viewBox="0 0 32 8" aria-hidden="true"><path d="M0 4H32" /></svg>
       <div class="doc-layers-box doc-layers-page"><span class="doc-layers-name">⑤ your page</span><span class="doc-layers-file">unlayered</span><span>comes after and beats every layer</span></div>
     </div>
-    <figcaption>Weakest on the left: a later layer beats every earlier one, whatever the specificity; <code class="code">[hidden]</code>'s <code class="code">!important</code> runs the order backwards.</figcaption>
+    <figcaption>Weakest on the left: a later layer beats every earlier one, whatever the specificity; <code>[hidden]</code>'s <code>!important</code> runs the order backwards.</figcaption>
   </figure>
 </section>
 
@@ -1547,23 +1560,22 @@ strip.classList.add("strip-danger");</pre>
       the reference is for looking one thing up.</p>
   </header>
 
-  <p class="doc-note">Both make zero network requests beyond their own files and carry the same
-    three-way theme toggle (<code class="code">sun</code> / <code class="code">circle-half</code> /
-    <code class="code">moon</code>) writing the same <code class="code">localStorage</code> key — a
-    theme chosen on one opens on the other.</p>
+  <p class="doc-note">Both make zero network requests beyond their own files and load
+    <a class="link" href="#theme-js">theme.js</a> as <code>../theme.js</code>, which draws the same
+    three-way toggle into each appbar — a theme chosen on one opens on the other.</p>
 
   <pre class="readout">./serve.py             <span class="readout-key"># http://127.0.0.1:8080/docs/ (and /demo/)</span>
 ./serve.py --port 4321</pre>
 
-  <p class="doc-note"><code class="code">serve.py</code> is Python's standard-library
-    <code class="code">http.server</code> alone: no install, no dependency, no build. It
-    threads its handler, speaks HTTP/1.1, sends <code class="code">Cache-Control: no-store</code> so an
-    edit to <code class="code">ui.css</code> shows on reload, and redirects <code class="code">/</code>
+  <p class="doc-note"><code>serve.py</code> is Python's standard-library
+    <code>http.server</code> alone: no install, no dependency, no build. It
+    threads its handler, speaks HTTP/1.1, sends <code>Cache-Control: no-store</code> so an
+    edit to <code>ui.css</code> shows on reload, and redirects <code>/</code>
     to the docs.</p>
 
   <p class="doc-note">The demo opens off disk. This page's
-    <a class="link" href="#token-reference">token reference</a> fetches <code class="code">ui.css</code>,
-    which <code class="code">file://</code> refuses, so off disk that table renders empty.</p>
+    <a class="link" href="#token-reference">token reference</a> fetches <code>ui.css</code>,
+    which <code>file://</code> refuses, so off disk that table renders empty.</p>
 </section>
 
 <section class="doc-section" id="contract" data-component="contract">
@@ -1577,21 +1589,21 @@ strip.classList.add("strip-danger");</pre>
   <table data-table>
     <thead><tr><th>attribute</th><th>on</th><th>resolves</th></tr></thead>
     <tbody>
-      <tr><td class="table-mono">data-page</td><td><code class="code">&lt;body&gt;</code></td><td><code class="code">docs</code> — which of the two pages you are on</td></tr>
-      <tr><td class="table-mono">data-component</td><td>section root</td><td>the component family (<code class="code">button</code>, <code class="code">panel</code>, <code class="code">tokens</code>, …); equal to the section's <code class="code">id</code></td></tr>
-      <tr><td class="table-mono">data-example</td><td><code class="code">&lt;figure&gt;</code></td><td>the individual example, stable across edits</td></tr>
+      <tr><td class="table-mono">data-page</td><td><code>&lt;body&gt;</code></td><td><code>docs</code> — which of the two pages you are on</td></tr>
+      <tr><td class="table-mono">data-component</td><td>section root</td><td>the component family (<code>button</code>, <code>panel</code>, <code>tokens</code>, …); equal to the section's <code>id</code></td></tr>
+      <tr><td class="table-mono">data-example</td><td><code>&lt;figure&gt;</code></td><td>the individual example, stable across edits</td></tr>
       <tr><td class="table-mono">data-live</td><td>the rendered block</td><td>marks the DOM that <em>is</em> the documented markup</td></tr>
-      <tr><td class="table-mono">data-code-for</td><td>the markup pane</td><td>the <code class="code">data-example</code> it was generated from</td></tr>
+      <tr><td class="table-mono">data-code-for</td><td>the markup pane</td><td>the <code>data-example</code> it was generated from</td></tr>
       <tr><td class="table-mono">data-class</td><td>a variants-table row</td><td>the class or attribute selector that row documents</td></tr>
       <tr><td class="table-mono">data-token</td><td>a swatch, hooks or token-reference row</td><td>the token it documents</td></tr>
     </tbody>
   </table>
 
   <p class="doc-note">So a selector such as
-    <code class="code">#button [data-example="button-group"]</code> reads as the sentence a reviewer
+    <code>#button [data-example="button-group"]</code> reads as the sentence a reviewer
     would type and survives everything but renaming the component.
-    <code class="code">window.__uiDocs.resolve(element)</code> performs that walk and returns
-    <code class="code">{ component, section, example, class?, token?, markup? }</code>; if a
+    <code>window.__uiDocs.resolve(element)</code> performs that walk and returns
+    <code>{ component, section, example, class?, token?, markup? }</code>; if a
     reimplementation disagrees, the attributes are right.</p>
 </section>
 
@@ -1599,17 +1611,17 @@ strip.classList.add("strip-danger");</pre>
   <header class="stack">
     <p class="eyebrow">the page itself</p>
     <h2 class="h1">Gate spans</h2>
-    <p class="lead">Every run of <code class="code">mise run check</code> is one OpenTelemetry trace through
-      <code class="code">floodgate span</code>: a <code class="code">check</code> span with each step nested under it
-      (<code class="code">stele.check</code>, <code class="code">stele.emit</code>, <code class="code">install</code> and
-      <code class="code">test</code>), so floodgate's page shows which steps cost the time and CPU.</p>
+    <p class="lead">Every run of <code>mise run check</code> is one OpenTelemetry trace through
+      <code>floodgate span</code>: a <code>check</code> span with each step nested under it
+      (<code>stele.check</code>, <code>stele.emit</code>, <code>install</code> and
+      <code>test</code>), so floodgate's page shows which steps cost the time and CPU.</p>
   </header>
-  <p class="doc-note"><code class="code">check</code> wraps <code class="code">check:steps</code> in its root span;
-    each step there is wrapped in <code class="code">mise run span -- &lt;name&gt; [--attr k=v]… -- &lt;cmd…&gt;</code>
-    (<code class="code">.mise/tasks/span</code>), which execs <code class="code">floodgate span</code> when
-    <code class="code">floodgate</code> is on PATH and the bare command otherwise. A new step goes in
-    <code class="code">check:steps</code>, wrapped the same way; a bare step is time no span explains. The pre-push
-    hook runs <code class="code">mise run check</code>.</p>
+  <p class="doc-note"><code>check</code> wraps <code>check:steps</code> in its root span;
+    each step there is wrapped in <code>mise run span -- &lt;name&gt; [--attr k=v]… -- &lt;cmd…&gt;</code>
+    (<code>.mise/tasks/span</code>), which execs <code>floodgate span</code> when
+    <code>floodgate</code> is on PATH and the bare command otherwise. A new step goes in
+    <code>check:steps</code>, wrapped the same way; a bare step is time no span explains. The pre-push
+    hook runs <code>mise run check</code>.</p>
 </section>
 
 <section class="doc-section" id="open" data-component="open">
@@ -1622,23 +1634,23 @@ strip.classList.add("strip-danger");</pre>
   <h3 class="doc-h3">Hazards</h3>
   <ul class="claims" role="list">
     <li><strong>Everything here is public.</strong> GitHub Pages serves the repository root of
-      <code class="code">main</code> (<code class="code">index.html</code> redirects to <code class="code">docs/</code>),
+      <code>main</code> (<code>index.html</code> redirects to <code>docs/</code>),
       so every file in it is published.</li>
-    <li><strong>Component order is cascade order.</strong> Inside <code class="code">ui.components</code> a later
+    <li><strong>Component order is cascade order.</strong> Inside <code>ui.components</code> a later
       section wins a same-specificity tie with an earlier one; never reorder sections to match a table.</li>
-    <li><strong>The suite binds loopback sockets.</strong> <code class="code">mise run test</code> installs its dev dependencies (happy-dom, tailwindcss), then starts
-      <code class="code">serve.py</code>; a sandbox that denies loopback binds fails that test at
-      <code class="code">cannot bind</code>, not the code.</li>
+    <li><strong>The suite binds loopback sockets.</strong> <code>mise run test</code> installs its dev dependencies (happy-dom, tailwindcss), then starts
+      <code>serve.py</code>; a sandbox that denies loopback binds fails that test at
+      <code>cannot bind</code>, not the code.</li>
   </ul>
 
   <h3 class="doc-h3">Next</h3>
   <ol class="steps">
     <li><strong>One glyph source.</strong> The sprite's <a class="link" href="#icon">four copies</a> are
-      kept equal by the suite but edited by hand. A stdlib <code class="code">icons/sprite.py</code> that writes the
+      kept equal by the suite but edited by hand. A stdlib <code>icons/sprite.py</code> that writes the
       sprite and splices it into both pages would make the svg files the only source.</li>
-    <li><strong>Browser coverage.</strong> <code class="code">test/scripts.test.ts</code> runs <code class="code">theme.js</code>, <code class="code">docs.js</code>
+    <li><strong>Browser coverage.</strong> <code>test/scripts.test.ts</code> runs <code>theme.js</code>, <code>docs.js</code>
       and the demo script over each page in happy-dom, which has no layout: scrollspy is fed by
-      hand and nothing is painted. A headless agent-browser probe over <code class="code">serve.py</code> would
+      hand and nothing is painted. A headless agent-browser probe over <code>serve.py</code> would
       cover real intersection, the cascade traps and the figure as rendered.</li>
   </ol>
 </section>

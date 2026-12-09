@@ -6,6 +6,7 @@ import { Window } from "happy-dom";
 const read = (path: string) => Bun.file(`${import.meta.dir}/../${path}`).text();
 const settle = () => new Promise(setImmediate);
 const css = await read("ui.css");
+const theme = await read("theme.js");
 const load = async (page: string, store: string | null = null, sheet = css, status = 200, bust = "") => {
   const html = (await read(`${page}/index.html`)).replace('href="../ui.css"', `href="../ui.css${bust}"`);
   const w: any = new Window({ url: `http://ui.test/${page}/` });
@@ -20,7 +21,6 @@ const load = async (page: string, store: string | null = null, sheet = css, stat
   if (store === null) Object.defineProperty(w, "localStorage", { get: () => { throw new Error("SecurityError"); } });
   else w.localStorage.setItem("ui-theme", store);
   // Two classic <script>s share one global scope: a top-level name declared twice is a SyntaxError.
-  const theme = await read("docs/theme.js");
   const script = page === "docs" ? await read("docs/docs.js") : html.match(/<script>([\s\S]*?)<\/script>/)![1];
   new Function(`${theme}\n${script}`);
   // theme.js runs where <head> loads it, before the page's body markup and any page script — so
@@ -56,6 +56,27 @@ test.each(["docs", "demo"])("%s: a stored theme applies, buttons press, auto rem
     w.$("[data-theme-set]")[0].click();
     expect(state()).toEqual(["light", store && "light", "true,false,false"]);
   }
+});
+
+test("theme.js draws the toggle last in an appbar that has none — its own spacer only when the bar lacks one — and nowhere else", () => {
+  const bar = (body: string) => {
+    const w: any = new Window({ url: "http://ui.test/" });
+    w.document.write(`<html><head></head><body>${body}</body></html>`);
+    w.eval(theme);
+    w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
+    return w.document.body.innerHTML.replace(/<path[^>]*><\/path>/g, "…");
+  };
+  const button = (mode: string, title: string, pressed = false) => `<button type="button" data-theme-set="${mode}" aria-pressed="${pressed}" title="${title}"><svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 256 256">…</svg>${mode}</button>`;
+  const toggle = `<div class="segmented" role="group" aria-label="theme">${button("light", "light")}${button("auto", "follow the system", true)}${button("dark", "dark")}</div>`;
+  const own = '<header class="appbar"><button data-theme-set="dark" aria-pressed="false"></button></header><div class="segmented"></div>';
+  expect(["<main></main>", '<header class="appbar"><h1>t</h1></header>', '<header class="appbar"><span class="spacer"></span><i></i></header>', own].map(bar)).toEqual([
+    "<main></main>",
+    `<header class="appbar"><h1>t</h1><span class="spacer"></span>${toggle}</header>`,
+    `<header class="appbar"><span class="spacer"></span><i></i>${toggle}</header>`,
+    own,
+  ]);
+  // Each page's own bar is the document's first; an appbar specimen further down is left alone.
+  for (const w of [docs, demo]) expect([w.$("[data-theme-set]").length, w.$("body > .appbar > .spacer").length, attrs(w.$("body > .appbar > .segmented:last-child > [data-theme-set]"), "data-theme-set")]).toEqual([3, 1, "light,auto,dark"]);
 });
 
 test("docs: one markup pane after every example, its code the dedented live DOM, toggled and copied", async () => {
