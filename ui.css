@@ -1360,8 +1360,8 @@
   }
 
   /* iOS auto-zoom floor: Safari zooms the viewport, and never back out, on
-     focusing a control computed under 16px — and under .ui every size here is
-     (10.5px -sm, 11.375px, 14px -lg). The touch-callout fence matches iOS WebKit
+     focusing a control computed under 16px — and every size here but -lg is
+     (12px -sm, 13px, 16px -lg). The touch-callout fence matches iOS WebKit
      only, so the compact scale survives everywhere else; `maximum-scale=1` would
      take pinch-zoom from everyone instead. 16px is literal, not a token: the
      trigger is a computed pixel threshold. Content-sized widths (.input-num's
