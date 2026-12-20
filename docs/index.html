@@ -1477,7 +1477,16 @@ strip.classList.add("strip-danger");</pre>
     <code>&lt;code&gt;</code> outside a <code>pre</code> is
     <a class="link" href="#misc">.code</a>, declaration for declaration. A
     <code>&lt;code&gt;</code> that carries a class keeps that class's look, so
-    <code>class="code"</code> still works, there and outside the shell.</p>
+    <code>class="code"</code> still works, there and outside the shell.
+    Links follow the same convention: a bare <code>&lt;a href&gt;</code> is
+    <a class="link" href="#misc">.link</a> in every state — a visited link keeps the
+    accent — with a focus ring on <code>--ui-accent-ring</code>; a caption's link stays muted.</p>
+
+  <p class="doc-note">Section rhythm: inside a <code>.docs-section</code>, the header's
+    children sit <code>--ui-space-2</code> apart, and each block after the header
+    <code>--ui-space-4</code> after the one before, outranking that block's own
+    margin-top. Paragraphs, list items, captions and cells wrap
+    <code>pretty</code>, so no line ends on an orphan.</p>
 
   <p class="doc-note">Two max widths exist: <code>--ui-container</code> (100rem, the shell)
     and <code>--ui-wrap</code> (80rem, the content width the shell's padding holds every
