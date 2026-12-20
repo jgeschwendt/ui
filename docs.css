@@ -45,6 +45,36 @@
     }
   }
 
+  /* a bare link is ui.css's .link, so prose writes <a href> and no class; the
+     states run LoVe-HAte (:link, :visited, :hover, :active) and :visited keeps
+     the accent, never the browser's purple. :where() holds each at one class,
+     so figure.figure > figcaption a stays muted and a classed link keeps its
+     class's look */
+  .docs-shell :where(a:not([class]):link),
+  .docs-shell :where(a:not([class]):visited) {
+    color: var(--ui-accent);
+    text-decoration-color: var(--ui-accent-ring);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: color var(--ui-fast) var(--ui-ease);
+  }
+
+  .docs-shell :where(a:not([class]):hover),
+  .docs-shell :where(a:not([class]):active) {
+    color: var(--ui-accent-hover);
+    text-decoration-color: currentColor;
+  }
+
+  .docs-shell :where(a:not([class]):focus-visible) {
+    border-radius: 2px;
+    box-shadow: 0 0 0 3px var(--ui-accent-ring);
+  }
+
+  /* no orphaned last word in running text */
+  .docs-shell :is(p, li, figcaption, td) {
+    text-wrap: pretty;
+  }
+
   /* a path, flag or id in running text breaks where it must, so it never
      widens a phone's page; a block of code scrolls in its own pre */
   .docs-shell :not(pre) > code {
@@ -93,6 +123,11 @@
 
   .docs-section > header {
     margin-bottom: var(--ui-space-4);
+  }
+
+  /* a section title's eyebrow, heading and lead sit a step apart */
+  .docs-section > header > * + * {
+    margin-top: var(--ui-space-2);
   }
 
   .docs-toc {
@@ -167,5 +202,14 @@
 
   ul.claims strong {
     color: var(--ui-fg);
+  }
+
+  /* one rhythm between a section's blocks after its header: last in the layer,
+     so inside a section it outranks each block's own margin-top (pre.snippet,
+     ul.claims, ol.steps, figure.figure), which still spaces that block
+     elsewhere; vertical margins collapse, so a figure's bottom margin and this
+     one never add */
+  .docs-section > :not(header) + * {
+    margin-top: var(--ui-space-4);
   }
 }
