@@ -22,7 +22,7 @@ invariants:
 
 | where | what |
 | --- | --- |
-| docs.css | the shared docs shell — container, measure, section rhythm — every gigantic.dev docs page links after ui.css; additive-only |
+| docs.css | the shared docs shell — container, section rhythm — every gigantic.dev docs page links after ui.css; additive-only |
 | index.html | GitHub Pages redirect to `docs/` (`.nojekyll` beside it) |
 | package.json | two dev dependencies: happy-dom runs the page scripts, tailwindcss compiles the docs page's Tailwind import; ui.css needs nothing |
 | serve.py | stdlib dev server: `/` → `/docs/`, `no-store`, HTTP/1.1, threaded, `--port` › `$PORT` › 8080 |

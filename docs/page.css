@@ -92,11 +92,6 @@ body {
   margin-bottom: var(--ui-space-4);
 }
 
-.doc-section p,
-.doc-section > .doc-note {
-  max-width: var(--ui-measure);
-}
-
 .doc-note {
   color: var(--ui-fg-muted);
   font-size: var(--ui-text-md);

@@ -252,8 +252,6 @@ exports[`docs.css — the shared docs shell — is additive: its own layer, ui's
     "--ui-fg-faint",
     "--ui-fg-muted",
     "--ui-font-mono",
-    "--ui-measure",
-    "--ui-measure-wide",
     "--ui-radius-md",
     "--ui-space-3",
     "--ui-space-4",
