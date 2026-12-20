@@ -1455,7 +1455,7 @@ strip.classList.add("strip-danger");</pre>
     <p class="eyebrow">alongside</p>
     <h2 class="h1">The docs shell</h2>
     <p class="lead"><code>docs.css</code> sits beside <code>ui.css</code>:
-      the layout shell every project docs page under gigantic.dev shares — container, prose measure,
+      the layout shell every project docs page under gigantic.dev shares — container,
       section rhythm, and the furniture they all carry.</p>
   </header>
 
@@ -1479,10 +1479,11 @@ strip.classList.add("strip-danger");</pre>
     <code>&lt;code&gt;</code> that carries a class keeps that class's look, so
     <code>class="code"</code> still works, there and outside the shell.</p>
 
-  <p class="doc-note">Its tokens join <code>ui.tokens</code> —
-    <code>--ui-measure</code> (52rem, the one prose measure) and
-    <code>--ui-measure-wide</code> (60rem, lists and steps) — and its rules sit in
-    <code>ui.docs</code>, a layer after <code>ui.components</code>.
+  <p class="doc-note">Two max widths exist: <code>--ui-container</code> (100rem, the shell)
+    and <code>--ui-wrap</code> (80rem, the content width the shell's padding holds every
+    page to); prose, lists and captions run the wrap's full width. <code>--ui-wrap</code>
+    joins <code>ui.tokens</code>, and the rules sit in <code>ui.docs</code>, a layer after
+    <code>ui.components</code>.
     The breakpoints are constants stated once in its header comment, because a media query cannot read a custom property: <strong>900px</strong> (the
     gigantic.dev rail docks and offsets the page by 224px; below it, a 48px strip) and
     <strong>640px</strong> (phone).</p>
@@ -1491,7 +1492,7 @@ strip.classList.add("strip-danger");</pre>
   <p class="doc-note">A figure is drawn in the page — HTML boxes, inline SVG or a chart — on the
     <code>--ui-*</code> tokens, so it themes itself; <a class="link" href="#layers">Layers</a>
     is one. <code>figure.figure</code> frames it at the container width with its
-    caption in <code>--ui-fg-faint</code> at the prose measure.</p>
+    caption in <code>--ui-fg-faint</code>.</p>
 
   <p class="doc-note">Consumers link latest, so every change to <code>ui.css</code> or
     <code>docs.css</code> is <strong>additive</strong> or ships with the consumer

@@ -1,5 +1,5 @@
 /* docs.css — the shared docs shell: the layer between ui.css (tokens and
-   components) and a project docs page's own stylesheet. Container, measure,
+   components) and a project docs page's own stylesheet. Container,
    section rhythm and the prose furniture every gigantic.dev docs page carries;
    nothing page-specific (a page's grids and lanes stay in its own CSS).
 
@@ -23,9 +23,6 @@
 
 @layer ui.tokens {
   :root {
-    /* one prose measure for every docs page; wide for lists and steps */
-    --ui-measure: 52rem;
-    --ui-measure-wide: 60rem;
     /* the content width of every gigantic.dev page, the home's included */
     --ui-wrap: 80rem;
   }
@@ -69,7 +66,6 @@
   .docs-flavor {
     color: var(--ui-fg-faint);
     font-size: 0.9375rem;
-    max-width: var(--ui-measure);
   }
 
   .docs-foot {
@@ -80,14 +76,14 @@
     padding-top: 1.25rem;
   }
 
+  /* a lead runs the wrap's full width; the class stays for the pages that
+     carry it */
   .docs-lead {
-    max-width: var(--ui-measure);
   }
 
   .docs-note {
     color: var(--ui-fg-muted);
     font-size: 0.9375rem;
-    max-width: var(--ui-measure);
   }
 
   .docs-section {
@@ -114,7 +110,6 @@
     color: var(--ui-fg-faint);
     font-size: var(--ui-text-sm);
     margin-top: var(--ui-space-3);
-    max-width: var(--ui-measure);
   }
 
   figure.figure > figcaption a {
@@ -125,7 +120,6 @@
     display: grid;
     gap: 0.625rem;
     margin-top: var(--ui-space-4);
-    max-width: var(--ui-measure-wide);
     padding-left: 1.5rem;
   }
 
@@ -164,7 +158,6 @@
     color: var(--ui-fg-muted);
     font-size: 0.9375rem;
     margin-top: 1.25rem;
-    max-width: var(--ui-measure-wide);
   }
 
   ul.claims > li::before {
