@@ -110,7 +110,6 @@
   <header class="stack">
     <p class="eyebrow">foundation</p>
     <h2 class="h1">Use</h2>
-    <!-- ※ whole-library -->
     <p class="lead">A semantic component stylesheet in the spirit of DaisyUI, but pure CSS on custom
       properties. <code>ui.css</code> is the whole library: no build step, no framework
       dependency, no network requests.</p>
@@ -281,7 +280,6 @@
     </tbody>
   </table>
 
-  <!-- ※ theming-contract -->
   <p class="doc-note"><code>data-theme="light"</code> needs no block of its own: it
     switches the dark media block off, and bare <code>:root</code> is light. A token
     defined only inside a dark block is undefined for a light viewer. The appbar's toggle is the
@@ -1419,7 +1417,6 @@ strip.classList.add("strip-danger");</pre>
   <header class="stack">
     <p class="eyebrow">alongside</p>
     <h2 class="h1">Tailwind</h2>
-    <!-- ※ tailwind-compatibility -->
     <p class="lead"><code>ui.css</code> declares
       <code>@layer ui.tokens, ui.base, ui.components</code> and puts every rule inside
       one of them. Under Tailwind v4, import <code>tailwindcss</code> first, then
@@ -1623,8 +1620,7 @@ strip.classList.add("strip-danger");</pre>
     <h2 class="h1">Gate spans</h2>
     <p class="lead">Every run of <code>mise run check</code> is one OpenTelemetry trace through
       <code>floodgate span</code>: a <code>check</code> span with each step nested under it
-      (<code>stele.check</code>, <code>stele.emit</code>, <code>install</code> and
-      <code>test</code>), so floodgate's page shows which steps cost the time and CPU.</p>
+      (<code>install</code> and <code>test</code>), so floodgate's page shows which steps cost the time and CPU.</p>
   </header>
   <p class="doc-note"><code>check</code> wraps <code>check:steps</code> in its root span;
     each step there is wrapped in <code>mise run span -- &lt;name&gt; [--attr k=v]… -- &lt;cmd…&gt;</code>
